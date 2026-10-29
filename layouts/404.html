@@ -1,0 +1,12 @@
+{{- define "main" }}
+<section class="not-found-page" aria-labelledby="not-found-title">
+  <p class="eyebrow"><span>404</span>Not Found</p>
+  <h1 id="not-found-title">页面不存在</h1>
+  <p>链接可能已经变更，或者这篇笔记从未存在。可以从下面的入口继续浏览。</p>
+  <div class="not-found-actions">
+    <a class="btn btn-primary" href="{{ "" | relURL }}">返回首页</a>
+    <a class="btn btn-secondary" href="{{ "archives/" | relURL }}">技术笔记</a>
+    <a class="btn btn-ghost" href="{{ "search/" | relURL }}">搜索 <span class="arrow" aria-hidden="true">→</span></a>
+  </div>
+</section>
+{{- end }}{{/* end main */ -}}

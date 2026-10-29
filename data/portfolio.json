@@ -26,6 +26,7 @@
     ],
     "image": "images/projects/dx12.webp",
     "imageAlt": "DX12-Renderer 中使用外部 Sponza 模型记录的渲染场景",
+    "previewNote": "外部 Sponza 模型",
     "imageSource": "https://raw.githubusercontent.com/JiaT-T/DX12-Renderer/main/README_Assets/sponza_preview.png"
   },
   {
@@ -80,6 +81,7 @@
     ],
     "image": "images/projects/procedural-grassland.webp",
     "imageAlt": "Unreal Engine 编辑器中的 PCG 程序化草地实验场景",
+    "previewNote": "UE 编辑器截图",
     "imageSource": "https://raw.githubusercontent.com/JiaT-T/UE5-Procedural-Grassland/main/docs/images/procedural-grassland.png"
   }
 ]

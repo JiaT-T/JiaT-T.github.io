@@ -1,9 +1,11 @@
-{{- /* The ocean is the strongest wide image; the remaining studies alternate scale. */ -}}
+{{- /* One featured engine project, two wide renderer cards, then three compact studies. */ -}}
 {{- $order := slice "UE5-FFT-Ocean" "PathTracer-CPP" "DX12-Renderer" "Soft-Raster-Renderer" "UE5-Procedural-Grassland" "Vulkan-Renderer" -}}
-<div class="portfolio-grid{{ if .IsHome }} portfolio-grid-home{{ end }}">
+<div class="project-grid">
   {{- range $index, $name := $order }}
+    {{- $layout := "compact" }}
+    {{- if eq $index 0 }}{{ $layout = "featured" }}{{ else if le $index 2 }}{{ $layout = "wide" }}{{ end }}
     {{- range where hugo.Data.portfolio "name" $name }}
-      {{- partial "project-card.html" (dict "project" . "index" $index "isHome" $.IsHome) }}
+      {{- partial "project-card.html" (dict "project" . "index" $index "layout" $layout "isHome" $.IsHome) }}
     {{- end }}
   {{- end }}
 </div>

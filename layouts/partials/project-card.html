@@ -1,64 +1,53 @@
 {{- $project := .project -}}
 {{- $index := .index -}}
-{{- $featured := eq $index 0 -}}
-{{- $kind := "landscape" -}}
-{{- if $featured }}{{ $kind = "featured" }}{{ end -}}
-{{- if eq $project.name "DX12-Renderer" }}{{ $kind = "portrait" }}{{ end -}}
-{{- if eq $project.name "Soft-Raster-Renderer" }}{{ $kind = "square" }}{{ end -}}
-{{- if not $project.image }}{{ $kind = "diagram" }}{{ end -}}
+{{- $layout := .layout -}}
 {{- $id := printf "project-%s" ($project.name | urlize) -}}
-<article class="portfolio-card portfolio-card-{{ $kind }}" aria-labelledby="{{ $id }}">
-  <figure class="portfolio-figure">
+{{- $parts := split $project.category " · " -}}
+{{- $domain := index $parts 0 -}}
+{{- $stack := "" }}{{ if gt (len $parts) 1 }}{{ $stack = index $parts 1 }}{{ end -}}
+{{- $sizes := "(max-width: 640px) calc(100vw - 40px), (max-width: 1000px) calc(50vw - 40px), 360px" -}}
+{{- if eq $layout "featured" }}{{ $sizes = "(max-width: 1000px) calc(100vw - 40px), 660px" }}{{ end -}}
+{{- if eq $layout "wide" }}{{ $sizes = "(max-width: 640px) calc(100vw - 40px), (max-width: 1000px) calc(50vw - 40px), 550px" }}{{ end -}}
+<article class="project-card project-card-{{ $layout }}" aria-labelledby="{{ $id }}" data-spotlight>
+  <div class="project-media{{ if eq $project.imageFit "contain" }} project-media-contain{{ end }}">
     {{- with $project.image }}
       {{- $image := resources.Get . }}
       {{- $small := $image.Resize "480x webp q82" }}
       {{- $medium := $image.Resize "800x webp q84" }}
-      {{- $largeWidth := math.Min 1400 $image.Width | int }}
-      {{- $large := $image.Resize (printf "%dx webp q85" $largeWidth) }}
-      {{- $sizes := "(max-width: 700px) calc(100vw - 40px), (max-width: 1248px) calc((100vw - 84px) * .5834), 676px" }}
-      {{- if or (eq $kind "portrait") (eq $kind "square") }}
-        {{- $sizes = "(max-width: 700px) calc(100vw - 40px), (max-width: 1248px) calc((100vw - 84px) * .4167), 480px" }}
-      {{- end }}
-      {{- if $featured }}
-        {{- $sizes = "(max-width: 700px) calc(100vw - 40px), (max-width: 1248px) calc(100vw - 48px), 1200px" }}
-      {{- end }}
-    <a class="portfolio-preview{{ if eq $project.imageFit "contain" }} portfolio-preview-contain{{ end }}" href="{{ $project.url }}" rel="noopener" aria-label="查看 {{ $project.name }} 项目">
-      <img src="{{ $medium.RelPermalink }}"
-        srcset="{{ $small.RelPermalink }} {{ $small.Width }}w, {{ $medium.RelPermalink }} {{ $medium.Width }}w, {{ $large.RelPermalink }} {{ $large.Width }}w{{ if gt $image.Width $large.Width }}, {{ $image.RelPermalink }} {{ $image.Width }}w{{ end }}"
-        sizes="{{ $sizes }}"
-        width="{{ $image.Width }}" height="{{ $image.Height }}" alt="{{ $project.imageAlt }}" loading="lazy" decoding="async">
-      {{- if $featured }}<span class="portfolio-feature-label">FEATURED PROJECT</span>{{ end }}
-      <span class="portfolio-image-open" aria-hidden="true">↗</span>
-    </a>
-    <figcaption class="portfolio-image-caption"><span>项目渲染预览{{ if eq $project.name "DX12-Renderer" }} · 外部 Sponza 模型{{ end }}{{ if eq $project.name "UE5-Procedural-Grassland" }} · UE 编辑器{{ end }}</span>{{ with $project.imageSource }}<a href="{{ . }}" rel="noopener">原始截图 <span aria-hidden="true">↗</span></a>{{ end }}</figcaption>
+      {{- $large := $image.Resize (printf "%dx webp q85" (math.Min 1320 $image.Width | int)) }}
+    <img src="{{ $medium.RelPermalink }}"
+      srcset="{{ $small.RelPermalink }} {{ $small.Width }}w, {{ $medium.RelPermalink }} {{ $medium.Width }}w, {{ $large.RelPermalink }} {{ $large.Width }}w"
+      sizes="{{ $sizes }}" width="{{ $medium.Width }}" height="{{ $medium.Height }}" alt="{{ $project.imageAlt }}" loading="lazy" decoding="async">
+      {{- with $project.previewNote }}<span class="project-media-note">预览 · {{ . }}</span>{{ end }}
     {{- else }}
-    <div class="portfolio-preview portfolio-diagram" role="img" aria-label="Vulkan 渲染路径示意：前向或延迟渲染、G-buffer 与 SDR 或 HDR 输出">
-      <span class="pipeline-label">VULKAN / RENDER PATHS</span>
-      <div class="pipeline-stages" aria-hidden="true"><span><i>01 / FORWARD</i>Color + Depth</span><span><i>02 / DEFERRED</i>G-buffer → Lighting</span></div>
-      <span class="pipeline-connector" aria-hidden="true">↓</span>
-      <span class="pipeline-output" aria-hidden="true"><span>SDR</span><span>HDR</span></span>
-    </div>
-    <figcaption class="portfolio-image-caption">渲染路径示意 · 非运行截图</figcaption>
-    {{- end }}
-  </figure>
-  <div class="portfolio-card-content">
-    <div class="portfolio-title-block">
-      <div class="portfolio-meta"><span class="portfolio-number" aria-hidden="true">{{ printf "%02d" (add $index 1) }}</span><p class="portfolio-category">{{ $project.category }}</p></div>
-      {{ if .isHome }}
-      <h3 id="{{ $id }}"><a href="{{ $project.url }}" rel="noopener">{{ $project.name }}</a></h3>
-      {{ else }}
-      <h2 id="{{ $id }}"><a href="{{ $project.url }}" rel="noopener">{{ $project.name }}</a></h2>
-      {{ end }}
-      <ul class="portfolio-tags" aria-label="技术栈">
-        {{- range $project.tags }}<li>{{ . }}</li>{{ end }}
-      </ul>
-    </div>
-    <div class="portfolio-description-block">
-      <p class="portfolio-summary">{{ $project.summary }}</p>
-      <div class="portfolio-links">
-        <a class="portfolio-source" href="{{ $project.url }}" rel="noopener" aria-label="{{ $project.name }} GitHub 仓库">GitHub <span aria-hidden="true">↗</span></a>
-        {{- with $project.note }}<a class="portfolio-note" href="{{ . | relURL }}">实现笔记 <span aria-hidden="true">→</span></a>{{ end }}
+    <div class="project-diagram" role="img" aria-label="Vulkan 渲染路径示意：前向或延迟渲染、G-buffer 与 SDR 或 HDR 输出">
+      <span class="diagram-label" aria-hidden="true">Vulkan / Render Paths</span>
+      <div class="diagram-stages" aria-hidden="true">
+        <span><i>01 · Forward</i>Color + Depth</span>
+        <span><i>02 · Deferred</i>G-buffer → Lighting</span>
       </div>
+      <span class="diagram-connector" aria-hidden="true"></span>
+      <span class="diagram-output" aria-hidden="true"><span>SDR</span><span>HDR</span></span>
+    </div>
+    <span class="project-media-note">示意图 · 非运行截图</span>
+    {{- end }}
+  </div>
+  <div class="project-body">
+    <p class="project-meta"><span class="project-index">{{ printf "%02d" (add $index 1) }}</span><span class="project-domain">{{ $domain }}</span>{{ with $stack }}<span class="project-stack">{{ . }}</span>{{ end }}</p>
+    {{- $title := printf `<a class="project-link" href="%s" rel="noopener">%s<svg class="project-link-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>` (htmlEscape $project.url) (htmlEscape $project.name) }}
+    {{- if .isHome }}
+    <h3 class="project-title" id="{{ $id }}">{{ $title | safeHTML }}</h3>
+    {{- else }}
+    <h2 class="project-title" id="{{ $id }}">{{ $title | safeHTML }}</h2>
+    {{- end }}
+    <p class="project-summary">{{ $project.summary }}</p>
+    <ul class="project-tags" aria-label="技术栈">
+      {{- range $project.tags }}<li>{{ . }}</li>{{ end }}
+    </ul>
+    <div class="project-actions">
+      <a class="project-action" href="{{ $project.url }}" rel="noopener" aria-label="{{ $project.name }} GitHub 仓库"><svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</a>
+      {{- with $project.note }}<a class="project-action" href="{{ . | relURL }}">实现笔记 <span class="arrow" aria-hidden="true">→</span></a>{{ end }}
+      {{- with $project.imageSource }}<a class="project-action project-action-muted" href="{{ . }}" rel="noopener">原始截图 <span class="arrow arrow-up" aria-hidden="true">↗</span></a>{{ end }}
     </div>
   </div>
 </article>

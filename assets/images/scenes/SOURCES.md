@@ -18,6 +18,6 @@ The shared brief requested refined hand-painted digital backgrounds with simplif
 
 ## Image processing
 
-The generated source PNGs are 1672×941 pixels, approximately 16:9. Repository assets are WebP conversions at quality 86. Hugo produces a desktop image at the original size and quality 82, plus a 1280px-wide version at quality 80. Mobile images use centered 640×940 and 480×704 crops at quality 80. The desktop pipeline does not upscale the source images.
+The generated source PNGs are 1672×941 pixels, approximately 16:9. Repository assets are WebP conversions at quality 86. The homepage shows them inside the hero viewport frame, so Hugo produces centered 4:3 crops at 640×480, 960×720 and 1280×960 (WebP, quality 80). The pipeline does not upscale the source images.
 
 Page entry chooses a random background; other pictures remain in inert templates until requested. The arrows and an eight-second automatic rotation use a random queue without consecutive repeats. Switching waits for decoding, keeps the current picture underneath a 400ms fade, and retains it on failure. A pause control is available. Automatic rotation pauses offscreen, in hidden tabs, and while keyboard focus is on an arrow. Reduced motion disables automatic rotation and fades. With JavaScript disabled, a noscript fallback displays the first image.
