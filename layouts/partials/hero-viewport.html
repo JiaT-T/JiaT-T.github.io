@@ -1,0 +1,27 @@
+{{- $scenes := .scenes -}}
+{{- $first := .first -}}
+<figure class="hero-viewport" data-scenes>
+  <div class="viewport-bar">
+    <span class="viewport-label"><span class="viewport-dot" aria-hidden="true"></span>Scene <span data-scene-index>01</span> / {{ len $scenes | printf "%02d" }}</span>
+    <span class="viewport-name" data-scene-name>{{ $first.name }}</span>
+    <button class="scene-playback" type="button" aria-label="暂停自动轮换背景" aria-pressed="false" hidden>
+      <svg class="scene-pause-icon" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 3v10M11 3v10"/></svg>
+      <svg class="scene-play-icon" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m5 3 8 5-8 5Z"/></svg>
+      <span>暂停</span>
+    </button>
+  </div>
+  <div class="viewport-stage">
+    <div class="hero-visuals" aria-hidden="true">
+      {{- range $scenes }}
+      <template data-scene-template="{{ .id }}"><div class="hero-scene" data-scene-image="{{ .id }}" data-scene-name="{{ .name }}">{{ partial "scene-picture.html" (dict "image" .image "priority" false) }}</div></template>
+      {{- end }}
+      <noscript><div class="hero-scene is-active">{{ partial "scene-picture.html" (dict "image" $first.image "priority" true) }}</div></noscript>
+    </div>
+    <span class="viewport-corners" aria-hidden="true"></span>
+    <button class="scene-arrow" type="button" data-scene-step="-1" aria-label="随机切换背景（上一张）" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
+    <button class="scene-arrow" type="button" data-scene-step="1" aria-label="随机切换背景（下一张）" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+    <p class="scene-status" aria-live="polite" aria-atomic="true"></p>
+    <p class="scene-error" role="status" hidden>背景加载失败，请重试。</p>
+  </div>
+  <figcaption class="visually-hidden">首页背景插画，可切换与暂停轮换；插画不属于项目截图。</figcaption>
+</figure>

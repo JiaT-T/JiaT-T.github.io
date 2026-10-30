@@ -1,18 +1,18 @@
 {{ define "main" }}
 <header class="page-header notes-page-header"{{ if .IsSection }} data-folder-level="{{ partial "note-folder-level.html" . }}"{{ end }}>
     {{- if ne .RelPermalink "/archives/" }}
-    <a class="notes-back-link" href="/archives/">← 全部技术笔记</a>
+    <a class="notes-back-link" href="/archives/"><span aria-hidden="true">←</span> 全部技术笔记</a>
     {{- else }}
-    <p class="section-eyebrow">NOTES / KNOWLEDGE BASE</p>
+    <p class="eyebrow"><span>{{ len (where site.RegularPages "Section" "in" (slice "cpp" "directx12" "graphics" "leetcode" "posts" "ue" "vulkan")) }}</span>Notes / Knowledge Base</p>
     {{- end }}
     <h1>{{ .Title }}</h1>
     {{- with .Description | default .Summary }}
     <p class="notes-page-description">{{ . | plainify }}</p>
     {{- end }}
     <nav class="notes-tools" aria-label="其他笔记浏览方式">
-        <a href="/posts/">全部文章 <span aria-hidden="true">↗</span></a>
-        <a href="/categories/">分类 <span aria-hidden="true">↗</span></a>
-        <a href="/search/">搜索笔记 <span aria-hidden="true">↗</span></a>
+        <a href="/posts/">全部文章 <span aria-hidden="true">→</span></a>
+        <a href="/categories/">分类 <span aria-hidden="true">→</span></a>
+        <a href="/search/">搜索笔记 <span aria-hidden="true">/</span></a>
     </nav>
 </header>
 

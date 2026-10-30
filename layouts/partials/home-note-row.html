@@ -1,0 +1,7 @@
+{{- with .page -}}
+<a class="note-row" href="{{ .RelPermalink }}">
+  <span class="note-row-category">{{ $.category }}</span>
+  {{- if gt .Date.Year 2000 }}<time class="note-row-date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006.01.02" }}</time>{{ end }}
+  <span class="note-row-title">{{ .Title }}<span class="note-row-arrow" aria-hidden="true">→</span></span>
+</a>
+{{- end -}}

@@ -1,15 +1,6 @@
 (() => {
-  const hero = document.querySelector('.home-hero');
+  const hero = document.querySelector('[data-scenes]');
   if (!hero) return;
-  document.body.classList.add('scene-enhanced');
-
-  // Keep the floating header readable once the scene leaves the viewport.
-  const header = document.querySelector('.header');
-  if (header) {
-    new IntersectionObserver(([entry]) => {
-      header.classList.toggle('is-scrolled', !entry.isIntersecting);
-    }, { rootMargin: '-80px 0px 0px 0px', threshold: 0 }).observe(hero);
-  }
 
   const visuals = hero.querySelector('.hero-visuals');
   const arrows = [...hero.querySelectorAll('.scene-arrow')];
@@ -28,6 +19,8 @@
   const error = hero.querySelector('.scene-error');
   const playback = hero.querySelector('.scene-playback');
   const playbackLabel = playback?.querySelector('span');
+  const indexLabel = hero.querySelector('[data-scene-index]');
+  const nameLabel = hero.querySelector('[data-scene-name]');
   const rotationDelay = 8000;
   const fadeDuration = 400;
   let currentIndex = -1;
@@ -62,7 +55,13 @@
     playback.hidden = reducedMotion.matches;
     playback.setAttribute('aria-pressed', String(paused));
     playback.setAttribute('aria-label', paused ? '继续自动轮换背景' : '暂停自动轮换背景');
-    if (playbackLabel) playbackLabel.textContent = paused ? '继续轮换' : '暂停轮换';
+    if (playbackLabel) playbackLabel.textContent = paused ? '继续' : '暂停';
+  };
+
+  const labelScene = () => {
+    const scene = scenes[currentIndex];
+    if (indexLabel) indexLabel.textContent = String(currentIndex + 1).padStart(2, '0');
+    if (nameLabel) nameLabel.textContent = scene.frame?.dataset.sceneName || scene.id;
   };
 
   const announceScene = () => {
@@ -110,6 +109,7 @@
       next.frame.classList.add('is-active');
       hero.dataset.scene = next.id;
       currentIndex = nextIndex;
+      labelScene();
       try { sessionStorage.setItem('last-home-scene', next.id); } catch (_) { /* Storage is optional. */ }
       if (reason !== 'auto') announceScene();
       if (!reducedMotion.matches) await new Promise((resolve) => setTimeout(resolve, fadeDuration));

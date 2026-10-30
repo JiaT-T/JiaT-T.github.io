@@ -1,9 +1,6 @@
+{{- /* Scenes render inside the hero viewport frame (about half the container on desktop). */ -}}
 {{- $image := resources.Get .image -}}
-{{- $desktop := $image.Resize (printf "%dx webp q82" (int (math.Min 1920 $image.Width))) -}}
-{{- $medium := $image.Resize "1280x webp q80" -}}
-{{- $mobile := $image.Fill "640x940 Center webp q80" -}}
-{{- $phone := $image.Fill "480x704 Center webp q80" -}}
-<picture>
-  <source media="(max-width: 600px)" srcset="{{ $phone.RelPermalink }} {{ $phone.Width }}w, {{ $mobile.RelPermalink }} {{ $mobile.Width }}w" sizes="100vw">
-  <img src="{{ $desktop.RelPermalink }}" srcset="{{ $medium.RelPermalink }} 1280w, {{ $desktop.RelPermalink }} {{ $desktop.Width }}w" sizes="100vw" width="{{ $desktop.Width }}" height="{{ $desktop.Height }}" alt="" decoding="async" {{ if .priority }}fetchpriority="high"{{ end }} loading="eager">
-</picture>
+{{- $small := $image.Fill "640x480 Center webp q80" -}}
+{{- $medium := $image.Fill "960x720 Center webp q80" -}}
+{{- $large := $image.Fill "1280x960 Center webp q80" -}}
+<img src="{{ $medium.RelPermalink }}" srcset="{{ $small.RelPermalink }} {{ $small.Width }}w, {{ $medium.RelPermalink }} {{ $medium.Width }}w, {{ $large.RelPermalink }} {{ $large.Width }}w" sizes="(max-width: 900px) calc(100vw - 40px), 560px" width="{{ $medium.Width }}" height="{{ $medium.Height }}" alt="" decoding="async" {{ if .priority }}fetchpriority="high"{{ end }} loading="eager">

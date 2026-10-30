@@ -1,30 +1,33 @@
-/* Ambient detail lives behind every surface; opaque hero imagery covers it. */
+/* A quiet ambient layer behind every surface: soft colour fields and slow particles. */
 body { isolation: isolate; }
 .site-ambient {
-  --ambient-cool: rgb(96 143 133 / .06);
-  --ambient-warm: rgb(161 137 101 / .05);
-  --ambient-particle: #4d786d;
+  --ambient-cool: rgb(70 150 170 / .05);
+  --ambient-warm: rgb(150 130 100 / .035);
+  --ambient-particle: #3f7480;
   position: fixed;
   inset: 0;
   z-index: -1;
   overflow: hidden;
   pointer-events: none;
   background:
-    radial-gradient(ellipse at 0% 28%, var(--ambient-cool), transparent 58%),
-    radial-gradient(ellipse at 100% 82%, var(--ambient-warm), transparent 54%);
+    radial-gradient(ellipse at 0% 30%, var(--ambient-cool), transparent 55%),
+    radial-gradient(ellipse at 100% 85%, var(--ambient-warm), transparent 50%);
 }
 [data-theme="dark"] .site-ambient {
-  --ambient-cool: rgb(115 163 153 / .09);
-  --ambient-warm: rgb(171 151 118 / .06);
-  --ambient-particle: #b4d1c9;
+  --ambient-cool: rgb(108 203 220 / .05);
+  --ambient-warm: rgb(171 151 118 / .035);
+  --ambient-particle: #a9d9e2;
 }
 .ambient-particles {
   position: absolute;
   inset: 0;
-  opacity: .25;
-  mask-image: linear-gradient(90deg, #000, #0008 15%, #0002 30%, #0001 50%, #0002 70%, #0008 85%, #000);
+  opacity: .2;
+  -webkit-mask-image: linear-gradient(90deg, #000, #0006 18%, transparent 32%, transparent 68%, #0006 82%, #000);
+  mask-image: linear-gradient(90deg, #000, #0006 18%, transparent 32%, transparent 68%, #0006 82%, #000);
 }
-[data-theme="dark"] .ambient-particles { opacity: .48; }
+[data-theme="dark"] .ambient-particles { opacity: .36; }
+.is-home .ambient-particles { opacity: .3; }
+[data-theme="dark"] .is-home .ambient-particles { opacity: .5; }
 .ambient-particle {
   position: absolute;
   left: var(--x);
@@ -40,41 +43,11 @@ body { isolation: isolate; }
   from { transform: translate(0, 0); }
   to { transform: translate(var(--drift-x), var(--drift-y)); }
 }
-/* The homepage has broad image/spacing areas: give its atmosphere enough
-   contrast and movement to remain visible around the opaque project previews. */
-.is-home .site-ambient {
-  --ambient-cool: rgb(96 143 133 / .1);
-  --ambient-warm: rgb(161 137 101 / .08);
-}
-[data-theme="dark"] .is-home .site-ambient {
-  --ambient-cool: rgb(115 163 153 / .18);
-  --ambient-warm: rgb(171 151 118 / .13);
-  --ambient-particle: #c4e5dc;
-}
-.is-home .ambient-particles {
-  opacity: .5;
-  -webkit-mask-image: linear-gradient(90deg, #000, #000a 35%, #000a 65%, #000);
-  mask-image: linear-gradient(90deg, #000, #000a 35%, #000a 65%, #000);
-}
-[data-theme="dark"] .is-home .ambient-particles { opacity: .88; }
-.is-home .ambient-particle { animation-name: home-ambient-drift; }
-[data-theme="dark"] .is-home .ambient-particle:nth-child(4n) { box-shadow: 0 0 7px rgb(161 221 202 / .45); }
-@keyframes home-ambient-drift {
-  from { transform: translate(0, 0); opacity: .55; }
-  50% { opacity: 1; }
-  to { transform: translate(var(--drift-x), var(--drift-y)); opacity: .75; }
-}
 @media (max-width: 760px) {
-  .ambient-particle:nth-child(n + 17) { display: none; }
-  .ambient-particles { opacity: .18; }
-  [data-theme="dark"] .ambient-particles { opacity: .32; }
-  .is-home .ambient-particle:nth-child(-n + 32) { display: block; }
-  .is-home .ambient-particle:nth-child(n + 33) { display: none; }
-  .is-home .ambient-particles { opacity: .4; }
-  [data-theme="dark"] .is-home .ambient-particles { opacity: .8; }
+  .ambient-particle:nth-child(n + 13) { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .ambient-particle, .is-home .ambient-particle { animation: none; }
+  .ambient-particle { animation: none; }
 }
 @media print {
   .site-ambient { display: none; }

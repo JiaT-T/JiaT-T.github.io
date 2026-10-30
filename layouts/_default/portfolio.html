@@ -1,14 +1,14 @@
 {{ define "main" }}
 <article class="portfolio-page">
   <header class="post-header portfolio-page-header">
-    <p class="section-label">PROJECTS</p>
+    <p class="eyebrow"><span>{{ len hugo.Data.portfolio | printf "%02d" }}</span>Projects</p>
     <h1 class="post-title">{{ .Title }}</h1>
     <p class="post-description">{{ .Description }}</p>
   </header>
   {{ partial "project-grid.html" . }}
   <section class="portfolio-details" aria-labelledby="project-details-title">
     <header class="portfolio-details-heading">
-      <p class="section-label">PROJECT NOTES</p>
+      <p class="eyebrow">Project Notes</p>
       <h2 id="project-details-title">技术说明</h2>
     </header>
     <div class="post-content">

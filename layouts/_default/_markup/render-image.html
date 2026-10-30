@@ -1,0 +1,41 @@
+{{- /* Local JPEG/PNG note images get responsive WebP variants; everything else keeps PaperMod's behaviour. */ -}}
+{{- $u := urls.Parse .Destination -}}
+{{- $src := $u.String -}}
+{{- $resource := false -}}
+{{- if not $u.IsAbs -}}
+  {{- $path := strings.TrimPrefix "./" $u.Path -}}
+  {{- $resource = or (.PageInner.Resources.Get $path) (resources.Get (strings.TrimPrefix "/" $path)) -}}
+{{- end -}}
+{{- $attributes := merge .Attributes (dict "alt" .Text "title" (.Title | transform.HTMLEscape) "loading" "lazy" "decoding" "async") -}}
+{{- with $resource -}}
+  {{- if in (slice "jpeg" "png") .MediaType.SubType -}}
+    {{- $original := . -}}
+    {{- $widths := slice -}}
+    {{- range slice 720 1440 -}}
+      {{- if lt . $original.Width }}{{ $widths = $widths | append . }}{{ end -}}
+    {{- end -}}
+    {{- if le $original.Width 1440 }}{{ $widths = $widths | append $original.Width }}{{ end -}}
+    {{- $srcset := slice -}}
+    {{- $largest := false -}}
+    {{- range $widths -}}
+      {{- $variant := $original.Resize (printf "%dx webp q82" .) -}}
+      {{- $srcset = $srcset | append (printf "%s %dw" $variant.RelPermalink $variant.Width) -}}
+      {{- $largest = $variant -}}
+    {{- end -}}
+    {{- $attributes = merge $attributes (dict "src" $largest.RelPermalink "srcset" (delimit $srcset ", ") "sizes" "(max-width: 760px) 100vw, 720px" "width" (string $largest.Width) "height" (string $largest.Height)) -}}
+  {{- else -}}
+    {{- $src = .RelPermalink -}}
+    {{- with $u.RawQuery }}{{ $src = printf "%s?%s" $src . }}{{ end -}}
+    {{- with $u.Fragment }}{{ $src = printf "%s#%s" $src . }}{{ end -}}
+    {{- $attributes = merge $attributes (dict "src" $src) -}}
+  {{- end -}}
+{{- else -}}
+  {{- $attributes = merge $attributes (dict "src" $src) -}}
+{{- end -}}
+<img
+  {{- range $k, $v := $attributes -}}
+    {{- if $v -}}
+      {{- printf " %s=%q" $k $v | safeHTMLAttr -}}
+    {{- end -}}
+  {{- end -}}>
+{{- /**/ -}}
