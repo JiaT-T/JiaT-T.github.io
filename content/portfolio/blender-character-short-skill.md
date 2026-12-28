@@ -5,7 +5,7 @@ description: "把 AI Agent 接到 Blender 的角色制作流程。用外部配�
 layout: project
 project: blender
 domain: Technical Art
-edition: v48.3 · Python · Eevee · MCP
+edition: Python · Eevee · MCP
 revision: 5304ead9250c6ecdd117fcfcc8c453a4c87476f2
 sourcebase: blender-character-short
 cover:
@@ -13,7 +13,7 @@ cover:
 film:
   file: media/blender/nietiya-demo-1080p30.mp4
   time: "13.03 s"
-  caption: "涅缇娅·亡歌 / 旖梦逝影　·　Eevee　·　1920 × 1080　·　30 fps　·　无声"
+  caption: "涅缇娅·亡歌 / 旖梦逝影 · 1080p · 30 fps · 无声"
 chapters:
   - {id: look, label: 角色外观, title: "先看全身，再决定哪些材质可以共用"}
   - {id: face, label: 面部合成, title: "怎样看清刘海下的眉眼？"}
@@ -98,7 +98,7 @@ chapters:
 
 {{< chapter "usage" >}}
 <div class="case-copy">
-  <h3>准备本地环境</h3>
+  <h3>准备本地环境 · v48.3</h3>
   <p>从仓库选择 <code>blender-character-short</code>，放入支持 SKILL.md 的客户端技能目录。需要搭景时再安装 <code>blender-scene-building</code>。准备兼容的 Blender、可用的图形设备、MMD Tools，以及主机 Python 的 NumPy、Pillow、imageio-ffmpeg。使用 MMR 路线另需匹配的 MikuMikuRig 与 Rigify。</p>
   <p>把项目 JSON、授权模型、贴图、映射和动作库留在 Skill 外。可先在仓库根目录运行以下两条命令，无需启动 Blender。第二条只检查示例配置语法。</p>
   <div class="case-code">

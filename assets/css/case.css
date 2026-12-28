@@ -20,6 +20,7 @@
 .case .case-back:hover { color: var(--accent); }
 .case-hero { display: grid; gap: 5%; align-items: center; margin: 22px 0 36px; grid-template-columns: 38% 57%; }
 .case-hero h1 { margin: 14px 0 18px; }
+.case-hero .eyebrow { white-space: nowrap; }
 .case-lead { color: var(--content); line-height: 1.85; font-size: clamp(1rem, 1.45vw, 1.0625rem); }
 .case-hero .project-tags { margin-top: 20px; }
 .case-links, .case-refs, .case-end { display: flex; gap: 6px 18px; align-items: center; flex-wrap: wrap; font-size: .875rem; font-weight: 550; }
@@ -208,6 +209,7 @@ html:has(.case-viewer[open]) { overflow: hidden; }
   .case-end a:last-child { flex-basis: 100%; }
 }
 @media (max-width: 355px) {
+  .case-hero .eyebrow { gap: 4px; font-size: .6875rem; letter-spacing: .02em; }
   .case-nav a { font-size: .705rem; }
   .case-hero .case-links a { padding-inline: 8px; }
   .case-blender .case-hero .case-links { gap: 12px; }
