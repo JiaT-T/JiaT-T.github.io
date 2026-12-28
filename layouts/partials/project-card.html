@@ -8,7 +8,7 @@
 {{- $sizes := "(max-width: 640px) calc(100vw - 40px), (max-width: 1000px) calc(50vw - 40px), 360px" -}}
 {{- if eq $layout "featured" }}{{ $sizes = "(max-width: 1000px) calc(100vw - 40px), 660px" }}{{ end -}}
 {{- if eq $layout "wide" }}{{ $sizes = "(max-width: 640px) calc(100vw - 40px), (max-width: 1000px) calc(50vw - 40px), 550px" }}{{ end -}}
-<article class="project-card project-card-{{ $layout }}" aria-labelledby="{{ $id }}" data-spotlight>
+<article class="project-card project-card-{{ $layout }}{{ if $project.detail }} project-study{{ end }}" aria-labelledby="{{ $id }}" data-spotlight>
   <div class="project-media{{ if eq $project.imageFit "contain" }} project-media-contain{{ end }}">
     {{- with $project.image }}
       {{- $image := resources.Get . }}
@@ -34,17 +34,18 @@
   </div>
   <div class="project-body">
     <p class="project-meta"><span class="project-index">{{ printf "%02d" (add $index 1) }}</span><span class="project-domain">{{ $domain }}</span>{{ with $stack }}<span class="project-stack">{{ . }}</span>{{ end }}</p>
-    {{- $title := printf `<a class="project-link" href="%s" rel="noopener">%s<svg class="project-link-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>` (htmlEscape $project.url) (htmlEscape $project.name) }}
-    {{- if .isHome }}
-    <h3 class="project-title" id="{{ $id }}">{{ $title | safeHTML }}</h3>
-    {{- else }}
-    <h2 class="project-title" id="{{ $id }}">{{ $title | safeHTML }}</h2>
-    {{- end }}
+    {{ if .isHome }}<h3 class="project-title" id="{{ $id }}">{{ else }}<h2 class="project-title" id="{{ $id }}">{{ end }}
+      <a class="project-link" href="{{ $project.detail | default $project.url }}" rel="noopener">{{ $project.name }}
+        <svg class="project-link-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ if $project.detail }}M4 12h16m-7-7 7 7-7 7{{ else }}M7 17 17 7M8 7h9v9{{ end }}"/></svg>
+      </a>
+    {{ if .isHome }}</h3>{{ else }}</h2>{{ end }}
     <p class="project-summary">{{ $project.summary }}</p>
     <ul class="project-tags" aria-label="技术栈">
       {{- range $project.tags }}<li>{{ . }}</li>{{ end }}
     </ul>
     <div class="project-actions">
+      {{- with $project.detail }}<a class="project-action project-read" href="{{ . }}">{{ $project.detailLabel }} <span class="arrow" aria-hidden="true">→</span></a>{{ end }}
+      {{- with $project.release }}<a class="project-action" href="{{ . }}" rel="noopener">Win64 试玩 <span class="arrow arrow-up" aria-hidden="true">↗</span></a>{{ end }}
       <a class="project-action" href="{{ $project.url }}" rel="noopener" aria-label="{{ $project.name }} GitHub 仓库"><svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</a>
       {{- with $project.note }}<a class="project-action" href="{{ . | relURL }}">实现笔记 <span class="arrow" aria-hidden="true">→</span></a>{{ end }}
       {{- with $project.imageSource }}<a class="project-action project-action-muted" href="{{ . }}" rel="noopener">原始截图 <span class="arrow arrow-up" aria-hidden="true">↗</span></a>{{ end }}

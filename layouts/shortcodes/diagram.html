@@ -1,0 +1,32 @@
+{{- $id := .Get 0 -}}
+<figure class="case-diagram">
+  <div class="diagram-head">
+    <figcaption>{{ .Get 1 }}</figcaption>
+    <button type="button" data-diagram hidden>放大查看 <span aria-hidden="true">⤢</span></button>
+  </div>
+  <div class="diagram-scroll" tabindex="0" role="region" aria-label="{{ .Get 1 }}，可水平滚动">
+    {{ partial (printf "case/%s.html" $id) . }}
+  </div>
+  {{- /* A compact reading path for narrow screens. The full diagram stays available in the viewer. */ -}}
+  <ol class="diagram-path">
+    {{ if eq $id "architecture" }}
+      <li><strong>APGRCombatCharacter</strong>把按键阶段和方向交给 UCombatComponent</li>
+      <li><strong>UCombatScriptSubsystem</strong>经 PuerTS 查询 nanamiStartrailRules，返回动作候选</li>
+      <li><strong>UCombatComponent</strong>判断缓存、衔接或打断，向 Motion 请求播放</li>
+      <li><strong>UCombatMotionComponent</strong>查 UCombatActionSet，从 Ability 蓝图读取 Task 并播放 Montage</li>
+      <li><strong>两种事件</strong>特效监听 OnMontageStarted，HUD 监听 OnActionChanged 和资源变化</li>
+    {{ else if eq $id "sequence" }}
+      <li><strong>Combat → 角色规则</strong>SubmitInput 请求选招，读库存与期限，返回 Attack12</li>
+      <li><strong>Combat → Motion</strong>缓存到窗后重查，StartAction 绑定实例号，调用 PlayAction</li>
+      <li><strong>Motion → Combat</strong>播放成功才替换当前实例，通知旧动作，广播 Started</li>
+      <li><strong>Combat → TypeScript → Orb</strong>实例仍有效时，onOrbStarted 调用 ApplyOrbResult 结算</li>
+      <li><strong>动画结束 → Combat</strong>OnMontageEnded 回调按实例号清理，旧通知无法结束新招</li>
+    {{ else }}
+      <li><strong>用户需求 → AI Agent</strong>明确动作、镜头与交付规格，读取角色和场景 Skill</li>
+      <li><strong>外部配置与资产</strong>逐项目准备 JSON、模型、动作、贴图与环境</li>
+      <li><strong>MCP 作业 / CLI → Python</strong>后台 Blender API 执行阶段，也可用已有 Blender MCP 做交互编辑</li>
+      <li><strong>.blend → Eevee → PNG</strong>保存表演、相机、物理与合成，核对版本后分批渲染</li>
+      <li><strong>FFmpeg → MP4 → 回看</strong>完整解码和目视复查，按问题修改工程并另存新版本</li>
+    {{ end }}
+  </ol>
+</figure>

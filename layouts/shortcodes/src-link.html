@@ -1,0 +1,7 @@
+{{- $p := .Page.Params -}}
+{{- $root := (index (where hugo.Data.portfolio "detail" .Page.RelPermalink) 0).url -}}
+{{- $path := .Get 0 -}}
+{{- if hasPrefix $path "@/"}}
+  {{- $path = printf "%s/%s" $p.sourcebase (strings.TrimPrefix "@/" $path) -}}
+{{- end -}}
+<a href="{{ printf "%s/blob/%s/%s" $root $p.revision $path }}">{{ .Get 1 }}<span aria-hidden="true"> ↗</span></a>

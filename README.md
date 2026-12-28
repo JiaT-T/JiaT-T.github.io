@@ -1,10 +1,10 @@
 # JiaT-T · Graphics & Engine Notes
 
-个人技术网站，优先展示 C++ 渲染器、实时图形 API 和 Unreal Engine 实验，同时保留图形学、引擎与编程笔记。
+个人技术网站，展示游戏客户端、角色制作工具、C++ 渲染器、实时图形 API 和 Unreal Engine 实验，同时保留图形学、引擎与编程笔记。
 
 [在线网站](https://jiat-t.github.io/) · [项目入口](https://jiat-t.github.io/portfolio/)
 
-首页精选 6 个 Rendering / UE 项目；说明与现有预览链接到各仓库。项目数据在 `data/portfolio.json`，不需要手改生成的 HTML。
+首页与作品集共用八个项目入口。[PGR Combat UE5](https://jiat-t.github.io/portfolio/pgr-combat-ue5/) 和 [Blender Character Short Skill](https://jiat-t.github.io/portfolio/blender-character-short-skill/) 有独立详情页。项目数据在 `data/portfolio.json`，不需要手改生成的 HTML。
 
 ## 本地构建
 
@@ -44,7 +44,8 @@ PR 分支不会自动更新在线网站。停止跟踪生成文件也不会缩�
 - 系统无衬线字体用于标题和正文，等宽字体只用于代码、技术标签及 metadata；无外部字体请求、UI 框架或装饰性 WebGL。强调色为克制的青色，不使用大面积渐变。
 - 导航栏 60px 高、sticky、半透明模糊背景，滚动后出现底边；当前页面以浅色底高亮。右侧为搜索（`/` 快捷键）、GitHub 与主题切换；手机使用原生 `details` 菜单。
 - 首页依次为：Hero（头像、姓名、方向、简介、技术栈、项目 / 笔记 / GitHub 入口与背景插画取景框）→ 四个技术方向（含笔记数量）→ 项目 → 精选与最近笔记 → 关于。Hero 背景只有极淡的网格、噪点与径向光。
-- 首页和 `/portfolio/` 共用 `layouts/partials/project-grid.html` 与 `project-card.html`：一个横向精选卡、两个宽卡和三个紧凑卡；每张卡展示类型、技术栈、简介、标签、GitHub、实现笔记与原始截图。整卡可点击，悬停时图片轻微放大、边框加深并出现跟随指针的柔光。项目数据在 `data/portfolio.json`，`imageSource` 记录截图来源，`previewNote` 标注外部模型等预览说明。`assets/images/projects/` 为压缩后的真实预览，Hugo 输出响应式 WebP。
+- 首页和 `/portfolio/` 共用 `layouts/partials/project-grid.html` 与 `project-card.html`。含 `detail` 的项目排在最前，整卡进入站内详情，仓库与试玩链接独立。其余项目保留仓库、实现笔记和原始预览入口。
+- 作品集正文在 `content/portfolio/`。详情页使用 `layouts/_default/project.html`，按需加载 `assets/css/case.css`、`assets/js/case.js`。章节和源码版本由各页 front matter 维护，图表位于 `layouts/partials/case/`。预览用 Hugo 响应式 WebP，视频在 `static/media/`，详见[展示素材来源](assets/images/cases/SOURCES.md)。`layouts/home.json` 保持栏目页和两个详情页均可被站内搜索。
 - 所有原文章 URL 保留；`/archives/` 按主题组织，原 `/posts/`、`/categories/`、`/search/` 仍可访问；404 页提供返回入口。
 - 文章采用文档式三栏：左侧笔记目录、720px 正文、右侧大纲（当前标题高亮），小屏折叠为面板。代码块保持深色并带语言栏与复制按钮，表格、引用、图片、标题锚点和上一篇 / 下一篇卡片统一样式；历史语雀内联色值在阅读样式中做主题适配，不修改原笔记内容。
 - `layouts/_default/_markup/render-image.html` 为 Markdown 中的本地 JPEG / PNG 生成 720 / 1440px WebP 并写入宽高，原图 URL 仍随 `static/` 发布；为此 `hugo.toml` 把 `static/images` 额外挂载到 assets。

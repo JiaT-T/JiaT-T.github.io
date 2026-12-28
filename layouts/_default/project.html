@@ -1,0 +1,58 @@
+{{ define "main" }}
+{{- $project := index (where hugo.Data.portfolio "detail" .RelPermalink) 0 -}}
+{{- $cover := (resources.Get $project.image).Process "webp q90" | resources.Copy .Params.cover.image -}}
+{{- $shareURL := $cover.RelPermalink -}}
+<article class="case case-{{ .Params.project }}">
+  <a class="case-back" href="{{ "portfolio/" | relURL }}"><span aria-hidden="true">←</span> 作品集</a>
+  <header class="case-hero">
+    <div>
+      <p class="eyebrow"><span>{{ .Params.domain }}</span> / {{ .Params.edition }}</p>
+      <h1>{{ .Params.heading }}</h1>
+      {{ if $project.release }}
+        <p class="case-lead">{{ .Description }}</p>
+        <ul class="project-tags" aria-label="技术栈">{{ range $project.tags }}<li>{{ . }}</li>{{ end }}</ul>
+        <div class="case-links">
+          <a class="btn btn-primary" href="#combat">实机演示 <span aria-hidden="true">↓</span></a>
+          <a class="btn btn-secondary" href="{{ $project.release }}">Win64 试玩 ↗</a>
+          <a class="btn btn-ghost" href="{{ $project.url }}">GitHub ↗</a>
+        </div>
+      {{ end }}
+    </div>
+    {{ if $project.release }}
+      {{ partial "case/media.html" (dict "image" $project.image "alt" $project.imageAlt "hero" true "caption" "剑盾必杀「天宇贯星击」 · v1.0.0 实机") }}
+    {{ else }}
+      <div>
+        <p class="case-lead">{{ .Description }}</p>
+        <div class="case-links">
+          <a class="link-arrow" href="#workflow">制作流程 ↓</a>
+          <a class="link-arrow" href="#usage">使用方式 ↓</a>
+          <a class="link-arrow" href="{{ $project.url }}">GitHub ↗</a>
+        </div>
+      </div>
+    {{ end }}
+  </header>
+  {{- with .Params.film }}
+    {{ partial "case/media.html" (dict "image" $project.image "alt" $project.imageAlt "hero" true "wide" true "film" .file "time" .time "caption" .caption) }}
+  {{ end }}
+  <nav class="case-nav" aria-label="本页内容">
+    {{ range $i, $ch := .Params.chapters }}<a href="#{{ $ch.id }}"><span>{{ printf "%02d" (add $i 1) }}</span> {{ $ch.label }}</a>{{ end }}
+  </nav>
+  <div class="case-body">{{ .Content }}</div>
+  <footer class="case-end">
+    <a href="{{ "portfolio/" | relURL }}">← 全部项目</a>
+    <a class="case-top" href="#top">返回顶部 ↑</a>
+    {{ range where hugo.Data.portfolio "detail" "ne" nil }}
+      {{ if ne .detail $project.detail }}<a href="{{ .detail }}">{{ .name }} →</a>{{ end }}
+    {{ end }}
+  </footer>
+</article>
+<dialog class="case-viewer" aria-label="放大查看">
+  <div class="viewer-tools">
+    <span></span><button type="button" data-zoom>原大</button>
+    <button type="button" data-close autofocus>关闭 ×</button>
+  </div>
+  <div class="viewer-canvas"></div>
+</dialog>
+{{ $script := resources.Get "js/case.js" | minify | fingerprint }}
+<script defer src="{{ $script.RelPermalink }}" integrity="{{ $script.Data.Integrity }}"></script>
+{{ end }}

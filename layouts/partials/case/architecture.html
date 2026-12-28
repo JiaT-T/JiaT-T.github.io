@@ -1,0 +1,65 @@
+<svg class="case-plot" viewBox="0 0 1060 478" role="img" aria-label="角色输入经战斗组件查询脚本规则，动作组件解析配置并播放。HUD 监听逻辑事件，特效监听动画事件。">
+  <defs><marker id="arch-tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 8 4 0 8Z"/></marker></defs>
+  <g class="wires" marker-end="url(#arch-tip)">
+    <path d="M320 64H378"/><path d="M680 64H738"/>
+    <path d="M890 106V195"/><path d="M530 106V195"/>
+    <path d="M430 106V151H170V195"/>
+    <path d="M530 281V369"/><path d="M680 413H738"/>
+    <path d="M380 239H350V325H170V369"/>
+  </g>
+  <g class="wire-label">
+    <text x="350" y="52">输入</text><text x="710" y="52">查询</text>
+    <text x="300" y="140">OnActionChanged</text>
+    <text x="595" y="155">PlayAction</text>
+    <text x="902" y="145" text-anchor="start">PuerTS</text>
+    <text x="902" y="165" text-anchor="start">QuickJS</text>
+    <text x="253" y="314">OnMontageStarted</text>
+    <text x="542" y="330" text-anchor="start">FindAbilityClass</text>
+    <text x="710" y="401">类</text>
+  </g>
+  <g transform="translate(20 22)">
+    <rect width="300" height="84" rx="9"/>
+    <text x="150" y="35">APGRCombatCharacter</text>
+    <text class="sub" x="150" y="61">Enhanced Input · OnCombatInput</text>
+  </g>
+  <g transform="translate(380 22)">
+    <rect class="key" width="300" height="84" rx="9"/>
+    <text x="150" y="35">UCombatComponent</text>
+    <text class="sub" x="150" y="61">指令优先级 · 输入缓存 · 逻辑实例</text>
+  </g>
+  <g transform="translate(740 22)">
+    <rect width="300" height="84" rx="9"/>
+    <text x="150" y="35">UCombatScriptSubsystem</text>
+    <text class="sub" x="150" y="61">ResolveAction · ActionStarted</text>
+  </g>
+  <g transform="translate(20 197)">
+    <rect width="300" height="84" rx="9"/>
+    <text x="150" y="35">UNanamiAbilityWidget</text>
+    <text class="sub" x="150" y="61">UMG · 动作与资源显示</text>
+  </g>
+  <g transform="translate(380 197)">
+    <rect class="key" width="300" height="84" rx="9"/>
+    <text x="150" y="35">UCombatMotionComponent</text>
+    <text class="sub" x="150" y="61">解析 Task · Montage 播放与窗口</text>
+  </g>
+  <g transform="translate(740 197)">
+    <rect class="script" width="300" height="84" rx="9"/>
+    <text x="150" y="35">nanamiStartrailRules</text>
+    <text class="sub" x="150" y="61">TypeScript · 选招与起手规则</text>
+  </g>
+  <g transform="translate(20 371)">
+    <rect width="300" height="84" rx="9"/>
+    <text x="150" y="35">UNanamiLocalVfxComponent</text>
+    <text class="sub" x="150" y="61">绑定 Mesh 和动画实例 · 预取特效</text>
+  </g>
+  <g transform="translate(380 371)">
+    <rect class="config" width="300" height="84" rx="9"/>
+    <text x="150" y="35">UCombatActionSet</text>
+    <text class="sub" x="150" y="61">Data Asset · 形态覆盖表 → 共用表</text>
+  </g>
+  <g transform="translate(740 371)">
+    <rect class="config" width="300" height="84" rx="9"/>
+    <text x="150" y="35">UCombatMontageAbility</text>
+    <text class="sub" x="150" y="61">蓝图类默认对象 · Instanced Tasks</text>
+  </g>
+</svg>

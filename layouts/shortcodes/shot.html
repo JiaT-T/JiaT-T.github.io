@@ -1,0 +1,2 @@
+{{- $img := printf "images/cases/%s/%s" .Page.Params.project (.Get 0) -}}
+{{ partial "case/media.html" (dict "image" $img "alt" (.Get 1) "caption" (.Get 2) "wide" (eq (.Get 3) "wide")) }}

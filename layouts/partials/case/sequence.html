@@ -1,0 +1,50 @@
+<svg class="case-plot" viewBox="0 0 1060 674" role="img" aria-label="Attack12 成功路径。输入先选招，再播放，广播后核实实例，脚本回填消耗，最后按实例号处理动画结束。">
+  <defs><marker id="seq-tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 8 4 0 8Z"/></marker></defs>
+  <path class="life" d="M130 84V648M396 84V648M664 84V648M930 84V648"/>
+  <g transform="translate(10 15)">
+    <rect class="key" width="240" height="70" rx="8"/>
+    <text x="120" y="29">UCombatComponent</text>
+    <text class="sub" x="120" y="52">输入与实例</text>
+  </g>
+  <g transform="translate(276 15)">
+    <rect class="script" width="240" height="70" rx="8"/>
+    <text x="120" y="29">PuerTS · 角色规则</text>
+    <text class="sub" x="120" y="52">脚本宿主与 SignalOrb.ts</text>
+  </g>
+  <g transform="translate(544 15)">
+    <rect class="key" width="240" height="70" rx="8"/>
+    <text x="120" y="29">UCombatMotionComponent</text>
+    <text class="sub" x="120" y="52">Montage 与动画委托</text>
+  </g>
+  <g transform="translate(810 15)">
+    <rect width="240" height="70" rx="8"/>
+    <text x="120" y="29">UNanamiOrbComponent</text>
+    <text class="sub" x="120" y="52">信号球状态</text>
+  </g>
+  <g class="wires" marker-end="url(#seq-tip)">
+    <path d="M130 134H394"/><path d="M396 183H928"/>
+    <path class="reply" d="M396 232H132"/>
+    <path d="M130 335H662"/>
+    <path class="reply" d="M664 384H132"/>
+    <path d="M130 488H394"/><path d="M396 537H928"/>
+    <path class="reply" d="M664 638H132"/>
+  </g>
+  <g class="messages">
+    <text x="263" y="122">ResolveAction · 红球按下</text>
+    <text x="663" y="171">GetOrbState · 查询库存与派生期限</text>
+    <text x="263" y="220">返回 Attack12</text>
+    <text x="397" y="323">StartAction → PlayAction · 绑定本次 InstanceId</text>
+    <text x="397" y="372">Montage_Play 成功 · PlayAction 返回 true</text>
+    <text x="263" y="476">ActionStarted</text>
+    <text x="663" y="525">onOrbStarted → ApplyOrbResult · 提交档位与消耗</text>
+    <text x="397" y="626">OnMontageEnded → FinishAction · 匹配后清理</text>
+  </g>
+  <g class="steps">
+    <rect x="46" y="252" width="694" height="38" rx="6"/>
+    <text x="393" y="277">若只进入 Buffer，等到衔接窗再查一次规则。此处仍选中二段。</text>
+    <rect x="46" y="404" width="694" height="38" rx="6"/>
+    <text x="393" y="429">更换 ActiveInstanceId，通知旧动作，广播 Started 后重新核对实例。</text>
+    <rect x="391" y="556" width="627" height="38" rx="6"/>
+    <text x="704" y="581">复核实例、动作与库存 → 加星芒和 SP → OnOrbStateChanged</text>
+  </g>
+</svg>

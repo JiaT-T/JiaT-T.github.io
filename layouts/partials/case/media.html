@@ -1,0 +1,23 @@
+{{- $img := resources.Get .image -}}
+{{- $full := $img.Process "webp q92" -}}
+{{- $small := $img.Resize "480x webp q84" -}}
+{{- $medium := $img.Resize (printf "%dx webp q86" (math.Min $img.Width 896 | int)) -}}
+{{- $sizes := "(max-width: 760px) 94vw, (max-width: 1200px) 54vw, 635px" -}}
+{{- if .wide }}{{ $sizes = "(max-width: 1200px) 94vw, 1120px" }}{{ end -}}
+<figure class="case-media{{ with .wide }} is-wide{{ end }}">
+  <a class="case-frame" {{ if .film }}href="{{ .film | relURL }}" data-film aria-label="播放无声视频，{{ .alt }}，{{ .time }}"{{ else }}href="{{ $full.RelPermalink }}" data-expand aria-label="放大查看，{{ .alt }}"{{ end }}>
+    <img src="{{ $medium.RelPermalink }}"
+      srcset="{{ $small.RelPermalink }} 480w, {{ if lt $medium.Width $full.Width }}{{ $medium.RelPermalink }} {{ $medium.Width }}w, {{ end }}{{ $full.RelPermalink }} {{ $full.Width }}w"
+      sizes="{{ $sizes }}" width="{{ $img.Width }}" height="{{ $img.Height }}" alt="{{ .alt }}" decoding="async"
+      {{ if .hero }}fetchpriority="high"{{ else }}loading="lazy"{{ end }}>
+    {{ if .film }}
+      <span class="play-film" aria-hidden="true">
+        <svg width="15" height="15" viewBox="0 0 20 20" fill="currentColor"><path d="M4 2 18 10 4 18z"/></svg>
+        播放<span>{{ .time }}</span>
+      </span>
+    {{ else }}
+      <span class="expand-icon" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 20 20" stroke="currentColor" fill="none" stroke-width="1.6"><path d="M3 8V3h5m4 0h5v5M3 12v5h5m4 0h5v-5"/></svg></span>
+    {{ end }}
+  </a>
+  {{ with .caption }}<figcaption>{{ . }}</figcaption>{{ end }}
+</figure>

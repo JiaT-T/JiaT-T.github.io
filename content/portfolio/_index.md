@@ -1,11 +1,15 @@
 ---
-title: "渲染与引擎项目"
-description: "C++、实时图形 API 与 Unreal Engine 技术实验"
+title: "游戏开发作品集"
+description: "战斗客户端、三维工具、渲染器与引擎实验"
 hideMeta: true
 layout: "portfolio"
 ---
 
-这里优先展示渲染与引擎方向的六个项目。代码、现有预览、运行依赖与当前限制见各仓库 README；性能数字应结合原始测试条件阅读。
+## 游戏客户端与制作工具
+
+[PGR Combat UE5](/portfolio/pgr-combat-ue5/) 从实机连招深入 [Ability 与 Task 的分工](/portfolio/pgr-combat-ue5/#architecture)和[输入到结算的时序](/portfolio/pgr-combat-ue5/#sequence)。提供独立的 Win64 试玩包。
+
+[Blender Character Short Skill](/portfolio/blender-character-short-skill/) 展示角色短片、[眉眼遮挡实验](/portfolio/blender-character-short-skill/#face)和[可复用的制作流程](/portfolio/blender-character-short-skill/#workflow)。角色和动作素材需自行准备。
 
 ## CPU 渲染与 C++
 

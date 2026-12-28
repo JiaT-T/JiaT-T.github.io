@@ -1,0 +1,18 @@
+<div class="case-reel">
+  <div class="reel-buttons" role="group" aria-label="选择实机片段" hidden>
+    {{ range $i, $clip := .Page.Params.clips }}
+      <button type="button" aria-pressed="{{ eq $i 0 }}" aria-controls="clip-{{ .name }}">{{ .label }}</button>
+    {{ end }}
+  </div>
+  {{ range .Page.Params.clips }}
+    <div class="case-row reel-item" id="clip-{{ .name }}">
+      {{ partial "case/media.html" (dict "image" (printf "images/cases/pgr/%s.jpg" .name) "alt" .title "film" (printf "media/pgr/%s.mp4" .name) "time" .time) }}
+      <div>
+        <p class="eyebrow"><span>{{ .action }}</span> / {{ .time }}</p>
+        <h3>{{ .title }}</h3>
+        <p>{{ .text }}</p>
+        <p class="case-note">{{ .tip }}</p>
+      </div>
+    </div>
+  {{ end }}
+</div>

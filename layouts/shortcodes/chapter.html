@@ -1,0 +1,9 @@
+{{- $id := .Get 0 -}}
+{{- range $i, $ch := .Page.Params.chapters -}}
+  {{- if eq $ch.id $id }}
+  <header class="case-chapter" id="{{ $id }}">
+    <p class="eyebrow"><span>{{ printf "%02d" (add $i 1) }}</span> {{ $ch.label }}</p>
+    <h2>{{ $ch.title }}</h2>
+  </header>
+  {{ end -}}
+{{- end -}}

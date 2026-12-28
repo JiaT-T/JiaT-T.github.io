@@ -1,5 +1,28 @@
 [
   {
+    "name": "PGR Combat UE5",
+    "category": "Combat Client · UE 5.8",
+    "summary": "复刻七实·芒星之迹的双形态战斗。跟随一次红蓝球连招，追踪跨语言选招、动画窗口与资源结算。",
+    "url": "https://github.com/JiaT-T/PGR-Combat-UE5",
+    "detail": "/portfolio/pgr-combat-ue5/",
+    "detailLabel": "实机与战斗架构",
+    "release": "https://github.com/JiaT-T/PGR-Combat-UE5/releases/tag/v1.0.0",
+    "tags": ["C++", "PuerTS", "TypeScript", "UMG"],
+    "image": "images/cases/pgr/eyes.png",
+    "imageAlt": "七实剑盾必杀的眼部特写，UE5 单机试玩版实机画面"
+  },
+  {
+    "name": "Blender Character Short Skill",
+    "category": "Technical Art · Blender",
+    "summary": "把角色材质、动作衔接、场景和渲染整理成 AI Agent 可复用的制作流程。用一段挥手与鞠躬的短片展示效果。",
+    "url": "https://github.com/JiaT-T/blender-character-short-skill",
+    "detail": "/portfolio/blender-character-short-skill/",
+    "detailLabel": "短片与制作流程",
+    "tags": ["Python", "Eevee", "MMD", "MCP"],
+    "image": "images/cases/blender/nietiya-demo-poster.jpg",
+    "imageAlt": "涅缇娅在剧场中抬手致意，Blender Eevee 短片海报"
+  },
+  {
     "name": "PathTracer-CPP",
     "category": "CPU Rendering · C++",
     "summary": "CPU 路径追踪器：PBR、GGX/VNDF、灯光与环境 MIS、BVH、渐进渲染与 A-Trous 降噪。",
