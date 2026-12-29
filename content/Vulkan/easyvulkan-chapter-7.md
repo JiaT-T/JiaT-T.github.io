@@ -1877,3 +1877,5 @@ CPU 数据
 > <a id="u46b4a140"></a>
 >
 > <a id="u326ab696"></a>第七章解决了几何数据、实例数据、常量数据和图像数据如何从 CPU 传递到 GPU，并最终被 Vulkan Graphics Pipeline 和 Shader 使用的问题。
+
+原文：[EasyVulkan 第七章学习笔记](<https://www.yuque.com/u62694975/iaaa/wtm8ednr7m6i7g7m>)

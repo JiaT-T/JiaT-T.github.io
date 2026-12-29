@@ -76,3 +76,5 @@ source: "https://www.yuque.com/u62694975/iaaa/eoz37blkm9xp59gy"
 | <a id="uab136cf6"></a><strong>Semaphore</strong> | <a id="u2de277bc"></a><strong>GPU 与 GPU</strong> | <a id="u4117deb1"></a>Queue 之间 或 Submit 之间 | <a id="u99bb3d29"></a>粗 | <a id="u6f3be6d8"></a>等待 Image 可用、计算队列与渲染队列交替 |
 | <a id="u4be45198"></a><strong>Pipeline Barrier</strong> | <a id="u78d1a4be"></a><strong>GPU 内部</strong> | <a id="u7e6d4967"></a>同一 Queue 的 Command 之间 | <a id="u15e284a2"></a>细（管线阶段级） | <a id="u85a6662b"></a>资源读写保护、Texture Layout 转换 |
 | <a id="u75804ce0"></a><strong>Event</strong> | <a id="uf0a65ae2"></a><strong>GPU 内部</strong> | <a id="u1f57c8c7"></a>同一 Queue 的 Command 之间 | <a id="ud74f88c6"></a>精细（支持异步拆分） | <a id="ue67506a3"></a>消除复杂的依赖气泡、细粒度资源复用 |
+
+原文：[同步原语](<https://www.yuque.com/u62694975/iaaa/eoz37blkm9xp59gy>)

@@ -841,3 +841,5 @@ Health -= Damage;
 ## 六、总结GAS：
 
 <a id="u1f4ea890"></a><strong>GAS以ASC为中枢，用GA组织行为流程，用GE修改Attribute和Tag，用AbilityTask处理跨帧时序，用GameplayCue分离表现，并通过服务器权威与本地预测支持多人游戏。</strong>
+
+原文：[GAS](<https://www.yuque.com/u62694975/iaaa/ram4tq4ttst4qpgi>)

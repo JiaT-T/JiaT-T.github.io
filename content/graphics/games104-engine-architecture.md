@@ -45,3 +45,5 @@ source: "https://www.yuque.com/u62694975/iaaa/hlcti7lg4g2b7lp2"
 <a id="ue1552c00"></a>如图，越向上越灵活，越往下越稳定
 
 <a id="u1ed8e586"></a>一般来说，只允许上层调用下层的功能，而禁止下层调用上层的功能
+
+原文：[引擎架构分层](<https://www.yuque.com/u62694975/iaaa/hlcti7lg4g2b7lp2>)

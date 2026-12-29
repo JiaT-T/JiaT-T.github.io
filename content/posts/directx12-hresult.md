@@ -123,3 +123,5 @@ ThrowIfFailed(frame.allocator->Reset(), "Allocator reset");
 先将可见镜面区域写入模板缓冲，再按镜面所在的平面构造反射变换。镜像物体使用独立的渲染层和光照常量，模板测试限制它们只在镜面区域通过。反射会改变三角形绕序，需要同步检查背面剔除设置。镜面可以任意朝向，反射矩阵由平面方程决定。
 
 之后我们需要在 RenderItem结构体中添加layer成员变量，用于控制渲染过程使用的不同的passconstant ： 在BuildRenderItems（）中赋予属性，在Draw（）中进行调用。
+
+原文：[DX12](<https://www.yuque.com/u62694975/iaaa/rhd7wb13tid8hgze>)

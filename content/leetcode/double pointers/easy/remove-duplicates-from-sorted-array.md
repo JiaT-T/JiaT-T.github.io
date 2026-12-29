@@ -42,3 +42,5 @@ int removeDuplicates(vector<int>& nums)
         return k + 1;
     }
 ```
+
+来源：[语雀原笔记](https://www.yuque.com/u62694975/iaaa/ozm4mkuk4gloh4gq)

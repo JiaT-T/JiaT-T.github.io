@@ -335,3 +335,5 @@ source: "https://www.yuque.com/u62694975/iaaa/okaniocao1i382fn"
 ## 参考资料
 
 <a id="u4109a4f0"></a>来源包括：[腾讯客户端岗 IEG 四面面经](<https://www.iamshuaidi.com/3633.html>)、[腾讯 IEG 客户端四面面经](<https://www.nowcoder.com/discuss/353157841278148608>)、[腾讯 IEG C++ 后台面经](<https://blog.nowcoder.net/n/08c25b0ed03347d8b8918f70d0625d24>)、[游戏客户端方向面经总结](<https://zhuanlan.zhihu.com/p/109189205>)、[腾讯 PCG 客户端面经](<https://github.com/0voice/interview_experience/blob/main/%E8%85%BE%E8%AE%AFPCG%20%E5%AE%A2%E6%88%B7%E7%AB%AF%20%E4%B8%80%E4%BA%8C%E4%B8%89%E9%9D%A2%E7%BB%8F/%E8%85%BE%E8%AE%AFPCG%20%E5%AE%A2%E6%88%B7%E7%AB%AF%20%E4%B8%80%E4%BA%8C%E4%B8%89%E9%9D%A2%E7%BB%8F>)。
+
+原文：[计网 / OS](<https://www.yuque.com/u62694975/iaaa/okaniocao1i382fn>)

@@ -123,3 +123,5 @@ const Vector3f& dir, float& tnear, float& u, float& v)
 <a id="u55af10da"></a>附：结果图------
 
 <a id="u7324c1a6"></a><a id="u39c14c8d"></a><img src="/images/games101-assignment-5/games101-assignment-5-02.png" alt="" loading="lazy" style="max-width: 100%; height: auto">
+
+原文：[5](<https://www.yuque.com/u62694975/iaaa/vcqo0i8o7smmgqv7>)

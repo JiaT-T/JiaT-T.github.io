@@ -103,3 +103,5 @@ void bezier(const std::vector<cv::Point2f> &control_points, cv::Mat &window)
 <a id="u0a89b312"></a>1.先对当前坐标取整，并计算包围着当前的的四个点（2x2采样）
 
 <a id="u77766fa0"></a>2.通过遍历，分别计算distance并赋予颜色值（取最大值）
+
+原文：[4](<https://www.yuque.com/u62694975/iaaa/fwq5chksbcy7lq6v>)

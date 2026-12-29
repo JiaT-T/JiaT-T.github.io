@@ -53,3 +53,5 @@ vector<int> maxSlidingWindow(vector<int>& nums, int k)
     return res;
 }
 ```
+
+原文：[hard](<https://www.yuque.com/u62694975/iaaa/nkkgc4p5l9qyiauc>)

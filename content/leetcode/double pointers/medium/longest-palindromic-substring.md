@@ -59,6 +59,7 @@ string longestPalindrome(string s)
 }
 ```
 
+来源：[语雀原笔记](https://www.yuque.com/u62694975/iaaa/ozm4mkuk4gloh4gq)
 
 ## 笔记 2 {#note-2}
 

@@ -26,3 +26,5 @@ source: "https://www.yuque.com/u62694975/iaaa/ngr6yns3m64phwpl"
 
 1. <a id="u807708c3"></a><strong>二分的方法</strong>：每次选取三角形最长边的中点进行切分
 2. <a id="u25558877"></a><strong>QuadTree-Based Subdivision</strong>：优点——容易构建、资源更易于管理...，缺点——网格细分不如三角形灵活、叶节点的层级需要连续....
+
+原文：[大气与云的渲染](<https://www.yuque.com/u62694975/iaaa/ngr6yns3m64phwpl>)

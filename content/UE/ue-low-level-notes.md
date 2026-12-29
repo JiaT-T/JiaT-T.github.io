@@ -153,3 +153,5 @@ source: "https://www.yuque.com/u62694975/iaaa/qll8et82fkf65inq"
 <a id="u73a6a181"></a>我会先复现问题，然后用 stat unit 看 Game、Draw、GPU 时间。如果 Game 高，优先看 Tick、AI、蓝图、碰撞、网络；如果 Draw 高，看渲染提交和物体数量；如果 GPU 高，看材质、后处理、阴影、透明物体、粒子。
 
 <a id="uabeeacb3"></a>AI 问题可以看 Behavior Tree Debugger、Blackboard 值、NavMesh 可视化、MoveTo 返回结果和碰撞设置。
+
+原文：[可能的UE底层知识](<https://www.yuque.com/u62694975/iaaa/qll8et82fkf65inq>)

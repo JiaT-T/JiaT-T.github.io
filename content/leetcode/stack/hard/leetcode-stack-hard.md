@@ -60,3 +60,5 @@ int largestRectangleArea(vector<int>& heights)
     return area;
 }
 ```
+
+原文：[hard](<https://www.yuque.com/u62694975/iaaa/evf1id2gv1gqhd7o>)

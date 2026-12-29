@@ -75,3 +75,5 @@ void rst::rasterizer::rasterize_triangle(const Triangle& t) {
         }
 }
 ```
+
+原文：[2](<https://www.yuque.com/u62694975/iaaa/kac10rzqpbkt848b>)

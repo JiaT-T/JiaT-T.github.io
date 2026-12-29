@@ -131,3 +131,5 @@ std::for_each(std::execution::par, tiles.begin(), tiles.end(), render_tile);
 [Split-Sum IBL](/graphics/split-sum-ibl/) 用法线查询漫反射辐照度，用反射方向和粗糙度查询预滤波环境图，再以视角和粗糙度查 BRDF LUT，组合镜面项 `prefilteredEnv × (F0 × scale + bias)`。
 
 命令提交、Back Buffer、Present 和 Fence 的关系见 [DX12 是如何将一帧绘制到屏幕上的](/posts/dx12/)。
+
+原文：[项目细节](<https://www.yuque.com/u62694975/iaaa/erbuu8ky9dn39bpn>)

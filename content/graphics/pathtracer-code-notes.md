@@ -123,3 +123,5 @@ PR #30 把第一跳拆成 `sample_direct_light_once()`、`sample_direct_bsdf_onc
 `Renderer.cpp` 中有 `PBR_Test()`、`PBR_Benchmark()`、`PBR_Normal_Map_Test()`、`Obj_PBR_Test()`、`PBR_IBL_Test()`、`README_Showcase()`。README 也明确列了当前能力和 benchmark 数据。
 
 在[迭代版 Integrator.h](https://github.com/JiaT-T/PathTracer-CPP/blob/1773aa76447afaa7626dce93f07990952ae51ec9/PathTracer-CPP/Integrator.h) 中，`PathIntegrator` 用循环维护路径吞吐量 `beta`。延续射线兼作 BSDF 直接光样本，命中发光体或环境时再根据上一跳的密度和样本数计算 MIS 权重。与递归版相比，每次非镜面反弹可省去一条独立的 BSDF 直接光射线。
+
+原文：[Pathtracer 梳理](<https://www.yuque.com/u62694975/iaaa/xkyt3prgqt2mnn3g>)

@@ -103,3 +103,5 @@ vkGetPhysicalDeviceSurfaceSupportKHR(physicalDevice, queueFamilyIndex, surface, 
 - <a id="ub201d1ac"></a><strong><span style="color: rgb(31, 31, 31)">Window Surface（</span></strong>`VkSurfaceKHR`<strong><span style="color: rgb(31, 31, 31)">）</span></strong><span style="color: rgb(31, 31, 31)"> 不是一块真实的显存，也不是一个可以往里写数据的缓冲区。</span>
 - <a id="u11d0a68c"></a><span style="color: rgb(31, 31, 31)">它是一个</span><strong><span style="color: rgb(31, 31, 31)">抽象的“显示表面占位符”</span></strong><span style="color: rgb(31, 31, 31)">。</span>
 - <a id="u504e9c66"></a><span style="color: rgb(31, 31, 31)">它的唯一任务，就是把操作系统的原生窗口死死地和 Vulkan 的世界锚定在一起。后续所有关于</span><strong><span style="color: rgb(31, 31, 31)">屏幕刷新率、垂直同步、交换链双缓冲、窗口缩放格式</span></strong><span style="color: rgb(31, 31, 31)">的配置，全部都要基于这个 Surface 来展开。</span>
+
+原文：[Window Surface](<https://www.yuque.com/u62694975/iaaa/eeg2ouxti0x7ocyb>)

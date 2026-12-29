@@ -123,3 +123,5 @@ source: "https://www.yuque.com/u62694975/iaaa/ozbxcaz6quwou5ur"
 后处理使用场景颜色及相关缓冲完成曝光、抗锯齿、色调映射等操作，最终得到适合显示的图像。
 
 <a id="ufb5e0b7a"></a>【Reference】<a id="PDU7u"></a>[https://dev.epicgames.com/documentation/unreal-engine/introduction-to-rendering-in-unreal-engine-for-unity-developers#rendering-in-unreal-engine](<https://dev.epicgames.com/documentation/unreal-engine/introduction-to-rendering-in-unreal-engine-for-unity-developers#rendering-in-unreal-engine>)
+
+原文：[UE 渲染管线（桌面端延迟渲染）](<https://www.yuque.com/u62694975/iaaa/ozbxcaz6quwou5ur>)

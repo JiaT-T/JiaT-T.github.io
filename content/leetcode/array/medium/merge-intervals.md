@@ -64,3 +64,5 @@ vector<vector<int>> merge(vector<vector<int>>& intervals)
     return res;
 }
 ```
+
+来源：[语雀原笔记](https://www.yuque.com/u62694975/iaaa/xt819i2tgf9y60tp)

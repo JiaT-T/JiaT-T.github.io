@@ -34,3 +34,5 @@ C++ 或 Blueprint 控制 Material Instance Dynamic，比如受伤变色、溶解
 ## Optimization Case Study
 
 同一个材质做高/低两个版本，对比 texture samples、instruction count、shader complexity、static switch。
+
+原文：[UE5材质备忘录](<https://www.yuque.com/u62694975/iaaa/xle6wz959o7asdvg>)

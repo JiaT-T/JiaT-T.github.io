@@ -99,3 +99,5 @@ string minWindow(string s, string t)
     return min_length == INT_MAX ? "" : s.substr(start, min_length);
 }
 ```
+
+原文：[hard](<https://www.yuque.com/u62694975/iaaa/pexszspw259pqf38>)

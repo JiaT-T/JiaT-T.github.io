@@ -78,3 +78,5 @@ vector<int> searchRange(vector<int>& nums, int target)
     return {start, end};
 }
 ```
+
+来源：[语雀原笔记](https://www.yuque.com/u62694975/iaaa/kovh86nqrne4grtx)

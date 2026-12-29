@@ -77,3 +77,5 @@ int subarraySum(vector<int>& nums, int k)
     return res;
 }
 ```
+
+原文：[medium](<https://www.yuque.com/u62694975/iaaa/hhhgyq3wipki294y>)

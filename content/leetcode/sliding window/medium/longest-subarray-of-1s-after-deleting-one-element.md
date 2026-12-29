@@ -47,3 +47,5 @@ int longestSubarray(vector<int>& nums)
     return res;
 }
 ```
+
+来源：[语雀原笔记](https://www.yuque.com/u62694975/iaaa/yg57x00m0sytet7u)

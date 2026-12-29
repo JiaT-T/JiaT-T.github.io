@@ -91,3 +91,5 @@ bool isValidBST(TreeNode* root)
     return isValid(root, LLONG_MIN, LLONG_MAX);
 }
 ```
+
+来源：[语雀原笔记](https://www.yuque.com/u62694975/iaaa/gvwgx0lykh5yempx)

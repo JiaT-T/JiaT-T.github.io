@@ -87,6 +87,7 @@ int lengthOfLIS(vector<int>& nums)
 }
 ```
 
+来源：[语雀原笔记](https://www.yuque.com/u62694975/iaaa/ixw7uw6xa05tg08k)
 
 
 <a id="DMet3"></a>
@@ -128,3 +129,5 @@ int lengthOfLIS(vector<int>& nums)
     return end - nums.begin();
 }
 ```
+
+来源：[语雀原笔记](https://www.yuque.com/u62694975/iaaa/ixw7uw6xa05tg08k)

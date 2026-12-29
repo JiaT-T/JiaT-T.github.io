@@ -52,3 +52,5 @@ inline XMMATRIX XM_CALLCONV XMMatrixShadow(
     FXMVECTOR ShadowPlane,
     FXMVECTOR LightPosition);
 ```
+
+原文：[函数](<https://www.yuque.com/u62694975/iaaa/ylfz9hlyr71qgbrb>)

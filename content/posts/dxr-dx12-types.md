@@ -24,3 +24,5 @@ source: "https://www.yuque.com/u62694975/iaaa/pdqkkw46v93xhzlt"
 ## XMVECTOR
 
 <a id="ue4d7c385"></a>一个四维向量
+
+原文：[类型](<https://www.yuque.com/u62694975/iaaa/pdqkkw46v93xhzlt>)

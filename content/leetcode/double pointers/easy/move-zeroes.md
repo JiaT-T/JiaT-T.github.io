@@ -44,3 +44,5 @@ void moveZeroes(vector<int>& nums)
     }
 }
 ```
+
+原文：[easy](<https://www.yuque.com/u62694975/iaaa/ilsg74kn6vu4qdhw>)

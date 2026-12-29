@@ -99,3 +99,5 @@ if (glfwCreateWindowSurface(instance, window, nullptr, &surface) != VK_SUCCESS)
 ### <span style="color: rgb(31, 31, 31)">总结</span>
 
 <a id="u873f3430"></a><strong><span style="color: rgb(31, 31, 31)">GLFW</span></strong><span style="color: rgb(31, 31, 31)"> 是现代图形学开发的“标准敲门砖”。它就像一顶安全帽，把各家操作系统底层最恶心、最繁琐的窗口创建和消息循环脏活全部挡在外面，让我们能够把 100% 的精力优雅地集中在 Vulkan 队列族、交换链、着色器和渲染管线的编写上。</span>
+
+原文：[GLFW](<https://www.yuque.com/u62694975/iaaa/tu6m6ag7e2eddccz>)

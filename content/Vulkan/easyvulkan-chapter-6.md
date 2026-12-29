@@ -2228,3 +2228,5 @@ Dynamic Rendering
 > <a id="u1e34e8ef"></a>
 >
 > <a id="u38977d8d"></a>第六章解决了如何查询和开启现代 Vulkan 功能，并使用 Dynamic Rendering 替代传统 Render Pass 与 Framebuffer 完成绘制的问题。
+
+原文：[EasyVulkan 第六章学习笔记](<https://www.yuque.com/u62694975/iaaa/douio0pyg8snnk8n>)

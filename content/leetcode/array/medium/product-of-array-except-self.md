@@ -58,3 +58,5 @@ vector<int> productExceptSelf(vector<int>& nums)
     return res;
 }
 ```
+
+原文：[medium](<https://www.yuque.com/u62694975/iaaa/xt819i2tgf9y60tp>)

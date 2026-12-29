@@ -130,3 +130,5 @@ if (!matrices.empty()) {
 ```
 
 这里要求矩阵元素可按字节复制，且内存布局、矩阵主序和着色器读取约定一致。再次写入缓冲区之前，还需要确认 GPU 已完成读取，参见 [Fence 与帧资源复用](/posts/directx12-hresult/#fence)。
+
+原文：[DXR](<https://www.yuque.com/u62694975/iaaa/rk3k1k9ql8uytqkh>)

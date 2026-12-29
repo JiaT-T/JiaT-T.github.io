@@ -90,3 +90,5 @@ private :
     int dir[4][2] = {{0, 1}, {1, 0}, {-1, 0}, {0, -1}};
 };
 ```
+
+原文：[medium](<https://www.yuque.com/u62694975/iaaa/hctg06pbe24l2mdq>)

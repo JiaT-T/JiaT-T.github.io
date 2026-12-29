@@ -115,3 +115,5 @@ math: true
 #### Nanite
 
 <a id="u744a2218"></a>相当于是 Cluster-Based Mesh Pipeline 的更进一步
+
+原文：[渲染实践](<https://www.yuque.com/u62694975/iaaa/wx6sx5vc0lk8i525>)

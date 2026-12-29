@@ -26,3 +26,5 @@ source: "https://www.yuque.com/u62694975/iaaa/olf5vtkv97pprwff"
 【Reference】</strong>
 
 <a id="ua260be9e"></a>[https://zhuanlan.zhihu.com/p/2756361343](<https://zhuanlan.zhihu.com/p/2756361343>)
+
+原文：[序列化](<https://www.yuque.com/u62694975/iaaa/olf5vtkv97pprwff>)
