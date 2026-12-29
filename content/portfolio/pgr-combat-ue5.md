@@ -10,6 +10,7 @@ revision: 86ba02a4a2d65d596bb46ca60a2653e27b7f8c05
 sourcebase: Source/PGRCombat/Private
 cover:
   image: media/pgr/cover.webp
+  caption: "剑盾必杀「天宇贯星击」 · v1.0.0 实机"
 chapters:
   - {id: combat, label: 实机演示, title: "同一套输入，两条战斗路线"}
   - {id: architecture, label: 系统架构, title: "角色决定出哪招，组件负责何时生效"}

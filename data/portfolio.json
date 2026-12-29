@@ -42,6 +42,8 @@
     "category": "Real-time Rendering · C++ / HLSL",
     "summary": "DirectX 12 渲染器：Win32、PBR、IBL、阴影 PCF 与 HDR/ACES 色调映射。",
     "url": "https://github.com/JiaT-T/DX12-Renderer",
+    "detail": "/portfolio/dx12-renderer/",
+    "detailLabel": "渲染流程",
     "tags": [
       "DirectX 12",
       "HLSL",

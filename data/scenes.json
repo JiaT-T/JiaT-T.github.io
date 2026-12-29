@@ -1,7 +1,31 @@
 [
-  { "id": "anime-coast", "name": "夏日海岸", "image": "images/scenes/anime-coast.webp" },
-  { "id": "anime-autumn", "name": "秋日山谷", "image": "images/scenes/anime-autumn.webp" },
-  { "id": "anime-forest", "name": "森林湖泊", "image": "images/scenes/anime-forest.webp" },
-  { "id": "anime-night", "name": "星空山湖", "image": "images/scenes/anime-night.webp" },
-  { "id": "anime-spring", "name": "樱花河岸", "image": "images/scenes/anime-spring.webp" }
+  {
+    "project": "PGR Combat UE5",
+    "image": "images/cases/pgr/axe.jpg",
+    "alt": "七实在训练场挥下盾斧，金色地裂从落点向四周扩散，右下方可见战斗 HUD",
+    "caption": "七实 · 盾斧重击与落地特效"
+  },
+  {
+    "project": "Blender Character Short Skill",
+    "caption": "Eevee 短片 · 涅缇娅挥手致意"
+  },
+  {
+    "project": "PathTracer-CPP",
+    "caption": "路径追踪中的金属反射与玻璃折射"
+  },
+  {
+    "project": "DX12-Renderer",
+    "caption": "Sponza 中庭的环境光与实时阴影"
+  },
+  {
+    "project": "PGR Combat UE5",
+    "caption": "七实 · 剑盾必杀的眼部特写"
+  },
+  {
+    "project": "Blender Character Short Skill",
+    "image": "images/cases/blender/face-occlusion-layers.png",
+    "alt": "银发双马尾角色的面部特写，眉毛和睫毛在刘海下清晰可见",
+    "caption": "分层合成保留刘海下的眉眼细节",
+    "section": "face"
+  }
 ]

@@ -3,190 +3,164 @@
   if (!hero) return;
 
   const visuals = hero.querySelector('.hero-visuals');
-  const arrows = [...hero.querySelectorAll('.scene-arrow')];
-  if (!visuals || !arrows.length) return;
-
-  // Only the selected picture is loaded; the other templates stay inert.
-  const scenes = [...visuals.querySelectorAll('[data-scene-image], [data-scene-template]')].map((source) => ({
-    id: source.dataset.sceneImage || source.dataset.sceneTemplate,
+  const scenes = [...visuals.querySelectorAll('[data-scene-image], [data-scene-template]')].map(source => ({
     source,
     frame: source.matches('template') ? null : source,
   }));
   if (scenes.length < 2) return;
 
-  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-  const status = hero.querySelector('.scene-status');
-  const error = hero.querySelector('.scene-error');
-  const playback = hero.querySelector('.scene-playback');
-  const playbackLabel = playback?.querySelector('span');
+  const link = hero.querySelector('.scene-link');
   const indexLabel = hero.querySelector('[data-scene-index]');
   const nameLabel = hero.querySelector('[data-scene-name]');
+  const caption = hero.querySelector('[data-scene-caption]');
+  const status = hero.querySelector('.scene-status');
+  const error = hero.querySelector('.scene-error');
+  const arrows = [...hero.querySelectorAll('.scene-arrow')];
+  const playback = hero.querySelector('.scene-playback');
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const rotationDelay = 8000;
   const fadeDuration = 400;
-  let currentIndex = -1;
-  let remaining = scenes.map((_, index) => index);
+  let currentIndex = 0;
   let busy = false;
   let paused = false;
-  let heroVisible = true;
-  let controlFocused = false;
+  let heroVisible = false;
   let rotationTimer;
-  arrows.forEach((arrow) => { arrow.hidden = false; });
 
-  const chooseScene = (excludedIndex = currentIndex) => {
-    let choices = remaining.filter((index) => index !== excludedIndex);
-    if (!choices.length) {
-      remaining = scenes.map((_, index) => index);
-      choices = remaining.filter((index) => index !== excludedIndex);
+  // The first slide is a working link even before this script runs. Other
+  // images stay in inert templates until selected or one slide ahead.
+  function getFrame(index, priority) {
+    const scene = scenes[index];
+    if (!scene.frame) {
+      const source = scene.source.content?.firstElementChild || scene.source;
+      scene.frame = document.importNode(source, true);
+      scene.frame.hidden = true;
+      const image = scene.frame.querySelector('img');
+      image.fetchPriority = priority;
+      image.loading = 'eager';
+      visuals.append(scene.frame);
     }
-    const selected = choices[Math.floor(Math.random() * choices.length)];
-    remaining = remaining.filter((index) => index !== selected);
-    return selected;
-  };
+    return scene.frame;
+  }
 
-  const canRotate = () => !paused && !reducedMotion.matches && !document.hidden && heroVisible && !controlFocused;
-  const scheduleRotation = () => {
+  function canRotate() {
+    return !paused && !reducedMotion.matches && !document.hidden && heroVisible &&
+      !hero.querySelector('.viewport-stage :focus-visible');
+  }
+
+  function scheduleRotation() {
     clearTimeout(rotationTimer);
-    if (currentIndex < 0 || busy || !canRotate()) return;
-    rotationTimer = setTimeout(() => showScene(chooseScene(), 'auto'), rotationDelay);
-  };
+    if (busy || !canRotate()) return;
+    if (!navigator.connection?.saveData && scenes[currentIndex].frame.querySelector('img').complete) {
+      getFrame((currentIndex + 1) % scenes.length, 'low');
+    }
+    rotationTimer = setTimeout(() => move(1, true), rotationDelay);
+  }
 
-  const updatePlayback = () => {
-    if (!playback) return;
+  function updatePlayback() {
     playback.hidden = reducedMotion.matches;
     playback.setAttribute('aria-pressed', String(paused));
-    playback.setAttribute('aria-label', paused ? '继续自动轮换背景' : '暂停自动轮换背景');
-    if (playbackLabel) playbackLabel.textContent = paused ? '继续' : '暂停';
-  };
+    playback.setAttribute('aria-label', paused ? '继续项目轮播' : '暂停项目轮播');
+    playback.querySelector('span').textContent = paused ? '继续' : '暂停';
+    scheduleRotation();
+  }
 
-  const labelScene = () => {
-    const scene = scenes[currentIndex];
-    if (indexLabel) indexLabel.textContent = String(currentIndex + 1).padStart(2, '0');
-    if (nameLabel) nameLabel.textContent = scene.frame?.dataset.sceneName || scene.id;
-  };
-
-  const announceScene = () => {
-    const scene = scenes[currentIndex];
-    if (status) status.textContent = `背景：${scene.frame?.dataset.sceneName || scene.id}，第 ${currentIndex + 1} 张，共 ${scenes.length} 张。`;
-  };
-
-  const showScene = async (nextIndex, reason) => {
-    if (busy) return;
-    const next = scenes[nextIndex];
-    busy = true;
-    clearTimeout(rotationTimer);
-    arrows.forEach((arrow) => arrow.setAttribute('aria-disabled', 'true'));
-    if (status && reason === 'manual') status.setAttribute('aria-busy', 'true');
-    if (error) error.hidden = true;
+  async function loadSlide(index) {
+    const frame = getFrame(index, 'auto');
+    const image = frame.querySelector('img');
     let timeout;
     try {
-      if (!next.frame) {
-        next.frame = next.source.content.firstElementChild.cloneNode(true);
-        const image = next.frame.querySelector('img');
-        if (image) {
-          image.loading = 'eager';
-          if (currentIndex < 0) image.fetchPriority = 'high';
-        }
-        visuals.append(next.frame);
-      }
-      const image = next.frame.querySelector('img');
-      if (!image) throw new Error('Image unavailable');
       await Promise.race([
         image.decode(),
-        new Promise((_, reject) => { timeout = setTimeout(() => reject(new Error('Image timeout')), 15000); }),
+        new Promise((_, reject) => { timeout = setTimeout(reject, 15000); }),
       ]);
-      if (!image.naturalWidth) throw new Error('Image unavailable');
-      if (reason === 'auto' && !canRotate()) return;
-      const previous = scenes[currentIndex];
-      next.frame.hidden = false;
-      next.frame.style.zIndex = '1';
-      // Paint the decoded frame at zero opacity before starting its fade.
-      await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
-      if (reason === 'auto' && !canRotate()) {
-        next.frame.hidden = true;
-        next.frame.style.removeProperty('z-index');
-        return;
-      }
-      next.frame.classList.add('is-active');
-      hero.dataset.scene = next.id;
-      currentIndex = nextIndex;
-      labelScene();
-      try { sessionStorage.setItem('last-home-scene', next.id); } catch (_) { /* Storage is optional. */ }
-      if (reason !== 'auto') announceScene();
-      if (!reducedMotion.matches) await new Promise((resolve) => setTimeout(resolve, fadeDuration));
-      // Keep the old picture opaque underneath the fade, avoiding a dark flash.
-      if (previous && previous !== next) {
-        previous.frame.hidden = true;
-        previous.frame.classList.remove('is-active');
-      }
-      next.frame.style.removeProperty('z-index');
+      return image.naturalWidth > 0;
     } catch (_) {
-      // A failed load must never replace the picture already on screen.
-      if (next.frame && nextIndex !== currentIndex && next.source.matches('template')) {
-        next.frame.remove();
-        next.frame = null;
-      }
-      if (reason !== 'auto') {
-        if (error) error.hidden = false;
-        if (status) status.textContent = error?.textContent || '背景加载暂时失败，请重试。';
-      }
+      // Let a later visit retry the request. Keep the current project live.
+      frame.remove();
+      scenes[index].frame = null;
+      return false;
     } finally {
       clearTimeout(timeout);
+    }
+  }
+
+  async function move(step, auto = false) {
+    if (busy) return;
+    busy = true;
+    clearTimeout(rotationTimer);
+    arrows.forEach(arrow => arrow.setAttribute('aria-disabled', 'true'));
+    error.hidden = true;
+    try {
+      // Skip an unavailable slide in the requested direction.
+      for (let offset = 1; offset < scenes.length; offset++) {
+        const index = (currentIndex + step * offset + scenes.length) % scenes.length;
+        if (!await loadSlide(index)) continue;
+        const next = scenes[index].frame;
+        const previous = scenes[currentIndex].frame;
+        next.hidden = false;
+        next.style.zIndex = '1';
+        // Paint the decoded frame at zero opacity before starting its fade.
+        await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        if (auto && !canRotate()) {
+          next.hidden = true;
+          next.style.removeProperty('z-index');
+          return;
+        }
+
+        currentIndex = index;
+        const { name, url, caption: result } = next.dataset;
+        next.classList.add('is-active');
+        indexLabel.textContent = String(index + 1).padStart(2, '0');
+        nameLabel.textContent = name;
+        caption.textContent = result;
+        link.href = url;
+        if (!auto) status.textContent = name + '，' + result + '，第 ' + (index + 1) + ' 张，共 ' + scenes.length + ' 张。';
+
+        // Leave the previous image opaque underneath until the fade finishes.
+        if (!reducedMotion.matches) await new Promise(resolve => setTimeout(resolve, fadeDuration));
+        previous.hidden = true;
+        previous.classList.remove('is-active');
+        next.style.removeProperty('z-index');
+        return;
+      }
+      if (!auto) error.hidden = false;
+    } finally {
       busy = false;
-      arrows.forEach((arrow) => arrow.removeAttribute('aria-disabled'));
-      status?.removeAttribute('aria-busy');
+      arrows.forEach(arrow => arrow.removeAttribute('aria-disabled'));
       scheduleRotation();
     }
-  };
+  }
 
-  arrows.forEach((arrow) => {
-    arrow.addEventListener('click', () => {
-      if (!busy) showScene(chooseScene(), 'manual');
-    });
-    arrow.addEventListener('focus', () => {
-      controlFocused = arrow.matches(':focus-visible');
-      scheduleRotation();
-    });
-    arrow.addEventListener('blur', (event) => {
-      if (!arrows.includes(event.relatedTarget)) controlFocused = false;
-      scheduleRotation();
-    });
-    arrow.addEventListener('keydown', (event) => {
-      if (!['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
-      event.preventDefault();
-      controlFocused = true;
-      const step = event.key === 'ArrowLeft' ? -1 : 1;
-      arrows.find((item) => Number(item.dataset.sceneStep) === step)?.focus();
-      if (!busy) showScene(chooseScene(), 'manual');
-    });
+  arrows.forEach(arrow => {
+    arrow.hidden = false;
+    arrow.addEventListener('click', () => move(Number(arrow.dataset.sceneStep)));
   });
-
-  playback?.addEventListener('click', () => {
+  hero.addEventListener('keydown', event => {
+    if (!['ArrowLeft', 'ArrowRight'].includes(event.key) || event.altKey || event.metaKey || event.ctrlKey) return;
+    event.preventDefault();
+    move(event.key === 'ArrowLeft' ? -1 : 1);
+  });
+  hero.addEventListener('focusin', scheduleRotation);
+  hero.addEventListener('focusout', () => queueMicrotask(scheduleRotation));
+  playback.addEventListener('click', () => {
     paused = !paused;
     updatePlayback();
-    scheduleRotation();
   });
   document.addEventListener('visibilitychange', scheduleRotation);
-  reducedMotion.addEventListener('change', () => {
-    updatePlayback();
-    scheduleRotation();
-  });
+  reducedMotion.addEventListener('change', updatePlayback);
   new IntersectionObserver(([entry]) => {
     heroVisible = entry.isIntersecting;
     scheduleRotation();
   }, { threshold: 0.05 }).observe(hero);
   window.addEventListener('pagehide', () => clearTimeout(rotationTimer));
-  window.addEventListener('pageshow', (event) => {
-    if (event.persisted && !busy) showScene(chooseScene(), 'initial');
-  });
+  window.addEventListener('pageshow', scheduleRotation);
 
   updatePlayback();
-  let lastIndex = -1;
-  try { lastIndex = scenes.findIndex((scene) => scene.id === sessionStorage.getItem('last-home-scene')); } catch (_) { /* Storage is optional. */ }
-  const start = async () => {
-    // Try another scene if the first random image cannot be loaded.
-    for (let attempt = 0; attempt < scenes.length && currentIndex < 0; attempt += 1) {
-      await showScene(chooseScene(attempt === 0 ? lastIndex : -1), 'initial');
-    }
-  };
-  start();
+  const first = scenes[0].frame.querySelector('img');
+  if (first.complete) {
+    if (!first.naturalWidth) move(1);
+  } else {
+    first.addEventListener('load', scheduleRotation, { once: true });
+    first.addEventListener('error', () => move(1), { once: true });
+  }
 })();

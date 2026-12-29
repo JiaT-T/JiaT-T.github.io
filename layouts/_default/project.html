@@ -8,18 +8,18 @@
     <div>
       <p class="eyebrow"><span>{{ .Params.domain }}</span> / {{ .Params.edition }}</p>
       <h1>{{ .Params.heading }}</h1>
-      {{ if $project.release }}
+      {{ if not .Params.film }}
         <p class="case-lead">{{ .Description }}</p>
         <ul class="project-tags" aria-label="技术栈">{{ range $project.tags }}<li>{{ . }}</li>{{ end }}</ul>
         <div class="case-links">
-          <a class="btn btn-primary" href="#combat">实机演示 <span aria-hidden="true">↓</span></a>
-          <a class="btn btn-secondary" href="{{ $project.release }}">Win64 试玩 ↗</a>
+          {{ with index .Params.chapters 0 }}<a class="btn btn-primary" href="#{{ .id }}">{{ .label }} <span aria-hidden="true">↓</span></a>{{ end }}
+          {{ with $project.release }}<a class="btn btn-secondary" href="{{ . }}">Win64 试玩 ↗</a>{{ end }}
           <a class="btn btn-ghost" href="{{ $project.url }}">GitHub ↗</a>
         </div>
       {{ end }}
     </div>
-    {{ if $project.release }}
-      {{ partial "case/media.html" (dict "image" $project.image "alt" $project.imageAlt "hero" true "caption" "剑盾必杀「天宇贯星击」 · v1.0.0 实机") }}
+    {{ if not .Params.film }}
+      {{ partial "case/media.html" (dict "image" $project.image "alt" $project.imageAlt "hero" true "caption" .Params.cover.caption) }}
     {{ else }}
       <div>
         <p class="case-lead">{{ .Description }}</p>

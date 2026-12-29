@@ -1,6 +1,4 @@
 {{ define "main" }}
-{{- $scenes := hugo.Data.scenes }}
-{{- $firstScene := index $scenes 0 }}
 {{- $noteSections := slice "cpp" "directx12" "graphics" "leetcode" "posts" "ue" "vulkan" }}
 {{- $notes := where site.RegularPages "Section" "in" $noteSections }}
 {{- $focusAreas := slice
@@ -34,7 +32,7 @@
           <a class="btn btn-ghost" href="https://github.com/JiaT-T" rel="noopener">GitHub <span class="arrow arrow-up" aria-hidden="true">↗</span></a>
         </div>
       </div>
-      {{ partial "hero-viewport.html" (dict "scenes" $scenes "first" $firstScene) }}
+      {{ partial "hero-viewport.html" . }}
     </div>
     <div class="container">
       <ul class="focus-grid" aria-label="主要技术方向">

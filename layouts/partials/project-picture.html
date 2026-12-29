@@ -1,0 +1,9 @@
+{{- /* Share WebP variants between the carousel and cards, preserving the source aspect ratio. */ -}}
+{{- $image := resources.Get .image -}}
+{{- $small := $image.Resize "480x webp q82" -}}
+{{- $medium := $image.Resize "800x webp q84" -}}
+{{- $large := $image.Resize (printf "%dx webp q85" (math.Min 1320 $image.Width | int)) -}}
+<img src="{{ $medium.RelPermalink }}"
+  srcset="{{ $small.RelPermalink }} {{ $small.Width }}w, {{ $medium.RelPermalink }} {{ $medium.Width }}w, {{ $large.RelPermalink }} {{ $large.Width }}w"
+  sizes="{{ .sizes }}" width="{{ $image.Width }}" height="{{ $image.Height }}" alt="{{ .alt }}" decoding="async"
+  {{ if .priority }}fetchpriority="high" loading="eager"{{ else }}loading="lazy"{{ end }}>
