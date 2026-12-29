@@ -85,13 +85,15 @@
     "category": "Unreal Engine · Niagara / HLSL",
     "summary": "基于 Epic 社区教程的 Niagara GPU FFT 海面实验，包含级联、泡沫与散射材质调试。",
     "url": "https://github.com/JiaT-T/UE5-FFT-Ocean",
+    "detail": "/portfolio/ue5-fft-ocean/",
+    "detailLabel": "海面模拟",
     "tags": [
       "UE5",
       "Niagara",
       "FFT / HLSL"
     ],
     "image": "images/projects/fft-ocean.webp",
-    "imageAlt": "Unreal Engine 中 Niagara GPU FFT 海面的波浪与泡沫预览",
+    "imageAlt": "UE5 海面预览，阳光在起伏的波浪上形成反光，浪尖泛起白色泡沫",
     "imageSource": "https://raw.githubusercontent.com/JiaT-T/UE5-FFT-Ocean/main/Docs/preview.png"
   },
   {
@@ -99,13 +101,15 @@
     "category": "Unreal Engine · PCG / Materials",
     "summary": "PCG 草地实验：WPO、实例数据、LOD 与交互 Render Target；实现以 UE 资产图为主。",
     "url": "https://github.com/JiaT-T/UE5-Procedural-Grassland",
+    "detail": "/portfolio/ue5-procedural-grassland/",
+    "detailLabel": "草地生成",
     "tags": [
       "UE5",
       "PCG",
       "WPO / Materials"
     ],
     "image": "images/projects/procedural-grassland.webp",
-    "imageAlt": "Unreal Engine 编辑器中的 PCG 程序化草地实验场景",
+    "imageAlt": "UE5 编辑器中的程序化草地，成簇的草叶之间留出一条弯曲的路径",
     "previewNote": "UE 编辑器截图",
     "imageSource": "https://raw.githubusercontent.com/JiaT-T/UE5-Procedural-Grassland/main/docs/images/procedural-grassland.png"
   }

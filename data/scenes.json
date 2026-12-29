@@ -27,5 +27,13 @@
     "alt": "银发双马尾角色的面部特写，眉毛和睫毛在刘海下清晰可见",
     "caption": "分层合成保留刘海下的眉眼细节",
     "section": "face"
+  },
+  {
+    "project": "UE5-Procedural-Grassland",
+    "caption": "PCG 草簇分布与路径留白"
+  },
+  {
+    "project": "UE5-FFT-Ocean",
+    "caption": "Niagara FFT 海浪与浪尖泡沫"
   }
 ]

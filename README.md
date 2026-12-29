@@ -4,7 +4,7 @@
 
 [在线网站](https://jiat-t.github.io/) · [项目入口](https://jiat-t.github.io/portfolio/)
 
-首页与作品集共用八个项目入口。[PGR Combat UE5](https://jiat-t.github.io/portfolio/pgr-combat-ue5/)、[Blender Character Short Skill](https://jiat-t.github.io/portfolio/blender-character-short-skill/) 和 [DX12-Renderer](https://jiat-t.github.io/portfolio/dx12-renderer/) 有独立详情页，[PathTracer-CPP](https://jiat-t.github.io/graphics/pathtracer-project-details/) 有站内实现笔记。项目数据在 `data/portfolio.json`，不需要手改生成的 HTML。
+首页与作品集共用八个项目入口。[PGR Combat UE5](https://jiat-t.github.io/portfolio/pgr-combat-ue5/)、[Blender Character Short Skill](https://jiat-t.github.io/portfolio/blender-character-short-skill/)、[DX12-Renderer](https://jiat-t.github.io/portfolio/dx12-renderer/)、[程序化草地](https://jiat-t.github.io/portfolio/ue5-procedural-grassland/) 和 [FFT 海面模拟](https://jiat-t.github.io/portfolio/ue5-fft-ocean/) 有独立详情页，[PathTracer-CPP](https://jiat-t.github.io/graphics/pathtracer-project-details/) 有站内实现笔记。项目数据在 `data/portfolio.json`，不需要手改生成的 HTML。
 
 ## 本地构建
 
