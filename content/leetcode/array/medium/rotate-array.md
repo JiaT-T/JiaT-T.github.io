@@ -28,7 +28,7 @@ summary = "轮转数组的解题思路与 C++ 实现。"
 
 <a id="u09456f75"></a>具体实现：
 
-<a id="ub5828545"></a>因为轮转的特性，每当移动的次数是数组大小的整数倍时，就相当于完全没有变化，使所以直接返回
+<a id="ub5828545"></a>因为轮转的特性，每当移动的次数是数组大小的整数倍时，就相当于完全没有变化，所以直接返回
 
 <a id="u3da61a99"></a>之后再通过一轮遍历，将原数组中的元素进行移动即可
 
@@ -52,8 +52,6 @@ void rotate(vector<int>& nums, int k)
 ```
 
 <a id="u0ab2ba35"></a><span style="background-color: #FBDE28">解法二：</span>
-
-<a id="u676df0a0"></a>PS：突然发现我可能是个傻逼😅😅😅😅😅😅😅😅😅😅😅😅😅😅
 
 <a id="u4f312c3e"></a>参考了这里的解法：[189. 轮转数组 - 力扣（LeetCode）](<https://leetcode.cn/problems/rotate-array/solutions/2784427/tu-jie-yuan-di-zuo-fa-yi-tu-miao-dong-py-ryfv/?envType=study-plan-v2&envId=top-100-liked>)
 
@@ -81,5 +79,3 @@ void rotate(vector<int>& nums, int k)
     std::reverse(nums.begin() + k, nums.end());
 }
 ```
-
-来源：[语雀原笔记](https://www.yuque.com/u62694975/iaaa/xt819i2tgf9y60tp)

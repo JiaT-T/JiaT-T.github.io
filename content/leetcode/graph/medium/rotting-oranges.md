@@ -28,14 +28,15 @@ summary = "腐烂的橘子的解题思路与 C++ 实现。"
 
 <a id="aOiau"></a>[https://leetcode.cn/problems/rotting-oranges/solutions/2773461/duo-yuan-bfsfu-ti-dan-pythonjavacgojsrus-yfmh/?envType=study-plan-v2&amp;envId=top-100-liked](<https://leetcode.cn/problems/rotting-oranges/solutions/2773461/duo-yuan-bfsfu-ti-dan-pythonjavacgojsrus-yfmh/?envType=study-plan-v2&envId=top-100-liked>)
 
-994. 腐烂的橘子 - 力扣（LeetCode）
+在 `m × n` 的网格里（`1 ≤ m, n ≤ 10`），0 代表空单元格，1 代表新鲜橘子，2 代表腐烂的橘子。
 
-994. 腐烂的橘子 - 在给定的&nbsp;m x n&nbsp;网格&nbsp;grid&nbsp;中，每个单元格可以有以下三个值之一： \* 值&nbsp;0&nbsp;代表空单元格； \* 值&nbsp;1&nbsp;代表新鲜橘子； \* 值&nbsp;2&nbsp;代表腐烂的橘子。 每分钟，腐烂的橘子&nbsp;周围&nbsp;4 个方向上相邻 的新鲜橘子都会腐烂。 返回 直到单元格中没有新鲜橘子为止所必须经过的最小分钟数。如果不可能，返回&nbsp;-1&nbsp;。 示例 1： &#91;https://assets.leetcode.cn/aliyun-lc-upload/uploads/2019/02/16/oranges.png&#93; 输入：grid = &#91;&#91;2,1,1&#93;,&#91;1,1,0&#93;,&#91;0,1,1&#93;&#93;
-输出：4 示例 2： 输入：grid = &#91;&#91;2,1,1&#93;,&#91;0,1,1&#93;,&#91;1,0,1&#93;&#93;
-输出：-1
-解释：左下角的橘子（第 2 行， 第 0 列）永远不会腐烂，因为腐烂只会发生在 4 个方向上。 示例 3： 输入：grid = &#91;&#91;0,2&#93;&#93;
-输出：0
-解释：因为 0 分钟时已经没有新鲜橘子了，所以答案就是 0 。 提示： \* m == grid.length \* n == grid&#91;i&#93;.length \* 1 &lt;= m, n &lt;= 10 \* grid&#91;i&#93;&#91;j&#93; 仅为&nbsp;0、1&nbsp;或&nbsp;2
+每分钟，腐烂的橘子周围 4 个方向上相邻的新鲜橘子都会腐烂。返回直到没有新鲜橘子为止所必须经过的最小分钟数。如果不可能，返回 `-1`。
+
+| grid | 输出 | 解释 |
+| --- | --- | --- |
+| `[[2,1,1],[1,1,0],[0,1,1]]` | 4 | 4 分钟后没有新鲜橘子 |
+| `[[2,1,1],[0,1,1],[1,0,1]]` | -1 | 左下角的橘子永远不会腐烂，因为腐烂只会发生在 4 个方向上 |
+| `[[0,2]]` | 0 | 因为 0 分钟时已经没有新鲜橘子了，所以答案就是 0 |
 
 <a id="TDnDB"></a>
 orangesRotting（）
@@ -89,5 +90,3 @@ private :
     int dir[4][2] = {{0, 1}, {1, 0}, {-1, 0}, {0, -1}};
 };
 ```
-
-原文：[medium](<https://www.yuque.com/u62694975/iaaa/hctg06pbe24l2mdq>)

@@ -50,7 +50,7 @@ bool isValidBST(TreeNode* root)
 
 
 
-**解法二**：<u>使用指针成员装载当前节点的父节点，并在访问当前节点时就继续比较</u>
+**解法二**：<u>使用指针成员装载中序遍历中上一个访问的节点，并在访问当前节点时就继续比较</u>
 
 这样就避免了在堆上分配内存，所有操作都只在栈上进行
 
@@ -79,7 +79,7 @@ private :
 <strong>补充解法：递归维护上下界</strong>
 
 ```cpp
-bool isValid(TreeNode* root, long min_val, long max_val)
+bool isValid(TreeNode* root, long long min_val, long long max_val)
 {
     if(root == nullptr) return true;
     if(root->val <= min_val || max_val <= root->val) return false;
@@ -88,8 +88,6 @@ bool isValid(TreeNode* root, long min_val, long max_val)
 }
 bool isValidBST(TreeNode* root)
 {
-    return isValid(root, LONG_MIN, LONG_MAX);
+    return isValid(root, LLONG_MIN, LLONG_MAX);
 }
 ```
-
-来源：[语雀原笔记](https://www.yuque.com/u62694975/iaaa/gvwgx0lykh5yempx)

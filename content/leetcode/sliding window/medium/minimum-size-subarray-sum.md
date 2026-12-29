@@ -49,5 +49,3 @@ int minSubArrayLen(int target, vector<int>& nums)
     return res == n + 1 ? 0 : res;
 }
 ```
-
-来源：[语雀原笔记](https://www.yuque.com/u62694975/iaaa/yg57x00m0sytet7u)

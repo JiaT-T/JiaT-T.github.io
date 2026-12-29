@@ -16,11 +16,9 @@ source = "https://www.yuque.com/u62694975/iaaa/yg57x00m0sytet7u"
 
 <a id="eN0b2"></a>
 
-<strong>原笔记（代码待复核）</strong>
 
 
-
-<a id="uffe18c70"></a>维护一个滑动窗口，窗口内只能存在一个零，同时每一步都动态更新最长子数组的长度
+<a id="uffe18c70"></a>维护一个滑动窗口，窗口内最多只能存在一个零，同时每一步都动态更新最长子数组的长度
 
 <a id="u6312f1b2"></a>当窗口内零的数量大于一时，将左边界右移，直到零的数量变为一
 
@@ -44,10 +42,8 @@ int longestSubarray(vector<int>& nums)
             left++;
         }
 
-        res = std::max(right - left + 1 - 1,);
+        res = std::max(res, right - left);
     }
     return res;
 }
 ```
-
-来源：[语雀原笔记](https://www.yuque.com/u62694975/iaaa/yg57x00m0sytet7u)

@@ -18,13 +18,13 @@ source = "https://www.yuque.com/u62694975/iaaa/gi8yqyu3poekg322"
 
 
 
-和上面那题基本一样，只不过状态转移方程变成了**”dp[i][j] = min(dp[i-1][j], dp[i][j-1]) + grid[i][j]“**
+和上面那题基本一样，只不过状态转移方程变成了 `dp[i][j] = min(dp[i-1][j], dp[i][j-1]) + grid[i][j]`
 
 ```cpp
 int minPathSum(vector<vector<int>>& grid)
 {
     int r = grid.size(), c = grid[0].size();
-    int dp[r][c];
+    std::vector<std::vector<int>> dp(r, std::vector<int>(c));
     dp[0][0] = grid[0][0];
     for(int i = 1; i < r; i++) dp[i][0] = grid[i][0] + dp[i - 1][0];
     for(int i = 1; i < c; i++) dp[0][i] = grid[0][i] + dp[0][i - 1];
@@ -74,5 +74,3 @@ int minPathSum(vector<vector<int>>& grid)
         return dp[n - 1];
     }
 ```
-
-来源：[语雀原笔记](https://www.yuque.com/u62694975/iaaa/gi8yqyu3poekg322)

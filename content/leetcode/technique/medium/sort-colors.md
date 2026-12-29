@@ -39,7 +39,3 @@ void sortColors(vector<int>& nums)
     for(int k = r + w; k < r + w + b; k++) nums[k] = 2;
 }
 ```
-
-
-
-解法二：

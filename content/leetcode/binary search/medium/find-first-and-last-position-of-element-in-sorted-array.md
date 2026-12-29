@@ -18,12 +18,12 @@ source = "https://www.yuque.com/u62694975/iaaa/kovh86nqrne4grtx"
 
 **lowerBound函数**：返回第一个 >= target的数的下标
 
-<u>实现原理</u>：内部是一个while循环，当循环结束时，应当恰好有 left = right 成立，此时right代表					的就是“第一个 >= target的数的下标”————
+<u>实现原理</u>：内部是一个while循环，当循环结束时，应当恰好有 left = right 成立，此时right代表的就是“第一个 >= target的数的下标”————
 
-                - **左阵营 (**`**left**`**)**：在这个索引左边的数，我们确定**全部**都 < target
-                - **右阵营 (**`**right**`**)**：在这个索引（包含自身）右边的数，我们确定**全部**都  >= target
+- **左阵营 (`left`)**：在这个索引左边的数，我们确定**全部**都 < target
+- **右阵营 (`right`)**：在这个索引（包含自身）右边的数，我们确定**全部**都  >= target
 
-又因为target的第一个数恰好满足这个条件，使用**lowerBound**返回的实际上是target的右边界
+又因为target的第一个数恰好满足这个条件，使用**lowerBound**返回的实际上是target的左边界
 
 之后在主函数中如法炮制，通过**求得target+1的首位，再减去1**，所得到的就是target的右边界
 
@@ -78,5 +78,3 @@ vector<int> searchRange(vector<int>& nums, int target)
     return {start, end};
 }
 ```
-
-来源：[语雀原笔记](https://www.yuque.com/u62694975/iaaa/kovh86nqrne4grtx)

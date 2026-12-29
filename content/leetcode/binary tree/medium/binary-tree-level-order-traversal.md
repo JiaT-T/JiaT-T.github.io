@@ -15,7 +15,7 @@ summary = "二叉树的层序遍历的解题思路与 C++ 实现。"
 
 
 
-使用的是<font style="background-color:#FBDE28;">队列与深度优先搜索</font>
+使用的是<font style="background-color:#FBDE28;">队列与广度优先搜索</font>
 
 函数返回值为二维数组，因此需要使用多个一维数组将每一层的值存起来，而使用队列可以实现单独存储每一层的效果（FIFO）
 
@@ -31,7 +31,7 @@ summary = "二叉树的层序遍历的解题思路与 C++ 实现。"
 
 1.提前将队列的首元素存储起来，避免后续对.front()函数的多次调用
 
-2.使用std::move()可以避免不必要的拷贝（因为vec被来就是外层循环的局部变量，当res的push操作被执行时，也就意味着这一层的循环终止了）
+2.使用std::move()可以避免不必要的拷贝（因为vec本来就是外层循环的局部变量，当res的push操作被执行时，也就意味着这一层的循环终止了）
 
 ```cpp
 vector<vector<int>> levelOrder(TreeNode* root)

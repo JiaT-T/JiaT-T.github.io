@@ -39,5 +39,3 @@ int maxProfit(vector<int>& prices)
     return res;
 }
 ```
-
-来源：[语雀原笔记](https://www.yuque.com/u62694975/iaaa/hak76l9s3kallgv4)

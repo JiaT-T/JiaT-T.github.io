@@ -73,5 +73,3 @@ int removeElement(vector<int>& nums, int val)
     return slow;
 }
 ```
-
-来源：[语雀原笔记](https://www.yuque.com/u62694975/iaaa/ilsg74kn6vu4qdhw)

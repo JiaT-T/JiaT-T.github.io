@@ -18,7 +18,7 @@ source = "https://www.yuque.com/u62694975/iaaa/gvwgx0lykh5yempx"
 
 使用到了<font style="background-color:#FBDE28;">深搜和层序遍历</font>
 
-注：此处并非最优解，但是我不想再看其他解法了....
+注：此处并非最优解
 
 更好的答案参见这里吧[437. 路径总和 III - 力扣（LeetCode）](https://leetcode.cn/problems/path-sum-iii/solutions/2784856/zuo-fa-he-560-ti-shi-yi-yang-de-pythonja-fmzo/?envType=study-plan-v2&envId=top-100-liked)
 
@@ -71,8 +71,6 @@ int dfs(TreeNode* curr, long long curr_sum, int targetSum)
 
 <strong>补充解法：前缀和与哈希表</strong>
 
-<a id="u76e63105"></a><a id="YJ1Rh"></a>[https://leetcode.cn/problems/path-sum-iii/solutions/2784856/zuo-fa-he-560-ti-shi-yi-yang-de-pythonja-fmzo/?envType=study-plan-v2&amp;envId=top-100-liked](<https://leetcode.cn/problems/path-sum-iii/solutions/2784856/zuo-fa-he-560-ti-shi-yi-yang-de-pythonja-fmzo/?envType=study-plan-v2&envId=top-100-liked>)
-
 <a id="ub7be5587"></a>核心公式：
 
 <a id="u5f5ae32d"></a><strong>当前前缀和 - 历史前缀和 = targetSum</strong>
@@ -109,5 +107,3 @@ int pathSum(TreeNode* root, int targetSum)
     return res;
 }
 ```
-
-来源：[语雀原笔记](https://www.yuque.com/u62694975/iaaa/gvwgx0lykh5yempx)

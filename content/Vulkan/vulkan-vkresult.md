@@ -45,5 +45,3 @@ source: "https://www.yuque.com/u62694975/iaaa/zucwsv0166un96bw"
 ### 总结
 
 <a id="u5abf076f"></a>把 `VkResult` 看作是 Vulkan 驱动与你的 C++ 代码之间沟通的“体检报告”。通过它，你能第一时间抓到是 <strong>CPU 内存爆了</strong>、<strong>GPU 显存穿了</strong>、还是<strong>用户偷偷拉大窗口</strong>了。
-
-原文：[VkResult](<https://www.yuque.com/u62694975/iaaa/zucwsv0166un96bw>)

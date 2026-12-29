@@ -15,7 +15,7 @@ source: "https://www.yuque.com/u62694975/iaaa/ozbxcaz6quwou5ur"
 
 <a id="u302d1836"></a><a id="u5d65deff"></a><img src="/images/ue-deferred-rendering-pipeline/ue-deferred-rendering-pipeline-01.png" alt="" loading="lazy" style="max-width: 100%; height: auto">
 
-<a id="uad67fad9"></a>因为步骤比较多，涉及到的源文件也非常繁杂，所以此处仅仅只是梳理一遍大概的渲染流程；之后我想我会更加具体地深入某一阶段的源码进行学习......
+<a id="uad67fad9"></a>因为步骤比较多，涉及到的源文件也非常繁杂，所以此处仅仅只是梳理一遍大概的渲染流程
 
 <a id="d5Tfo"></a>
 ## 1. 场景准备与遮蔽
@@ -73,37 +73,53 @@ source: "https://www.yuque.com/u62694975/iaaa/ozbxcaz6quwou5ur"
 >
 > <a id="uf2a399e1"></a>但是这样不会丢失精度吗？
 
-<a id="uf3c1d813"></a>答案是基本不会损失精度。因为上一步仅仅只是决定用什么深度图，还没有进行比较。
+<a id="uf3c1d813"></a>会丢失一部分细节。这里取的是最远的深度值，保守一点，宁可让部分被遮挡的物体通过测试。
 
 <a id="u129f3bff"></a>而在深度比较中，引擎会提取该物体距离摄影机最近的点与 HZB 中的深度值进行比较。而如果<strong>最近的点都比最远的遮挡物还要远</strong>，那么这个物体必不可能被摄影机看到，可以直接丢掉
 
 <a id="QLU2u"></a>
 ## 2. 几何体渲染
 
+可见网格按材质、顶点工厂和绘制通道准备命令。顶点经过坐标变换进入裁剪空间。开启深度预通道时，可先写深度以减少后续重复着色。
+
 <a id="fViG9"></a>
 ## 3. 光栅化与几何缓冲
+
+光栅化将三角形转换为片元。通过深度测试的不透明表面会在 Base Pass 中写入 GBuffer，供后续光照读取法线、底色、粗糙度和金属度等信息。
 
 <a id="GpIt5"></a>
 ## 4. 渲染纹理
 
+材质通过 UV 等坐标采样纹理，渲染目标则接收各通道的中间结果。两者可以在不同阶段读写，材质采样通常就在像素着色器内完成。
+
 <a id="RTm98"></a>
 ## 5. 像素着色器与材质
+
+以带法线贴图的岩石为例，像素着色器把切线空间法线转换到着色所需空间，并将材质属性编码到 GBuffer。延迟光照阶段据此求出各光源的贡献。
 
 <a id="BYQCf"></a>
 ## 6. 反射
 
+反射需要表面以外的场景信息。屏幕空间反射使用当前画面中的颜色和深度，屏幕外的内容需要依靠反射捕获或其他反射方案补充。
+
 <a id="gKLPB"></a>
 ## 7. 静态光照与阴影
+
+启用预计算光照时，静态几何可以通过光照贴图读取烘焙结果，减少运行时计算。改变静态光源或遮挡物后需要考虑重新构建光照。
 
 <a id="dPXyn"></a>
 ## 8. 动态光照与阴影
 
+动态光照结合 GBuffer 和深度信息计算像素贡献。采用阴影贴图时，还需要从光源视角记录可见深度，再判断着色点是否位于阴影中。
+
 <a id="Mb8xv"></a>
 ## 9. 雾与透明度
+
+雾会改变沿视线传播的颜色。半透明表面需要混合多个深度层的贡献，通常另外渲染，再与不透明场景合成。
 
 <a id="fIdza"></a>
 ## 10. 后处理效果
 
-<a id="ufb5e0b7a"></a>【Reference】<a id="PDU7u"></a>[https://dev.epicgames.com/documentation/unreal-engine/introduction-to-rendering-in-unreal-engine-for-unity-developers#rendering-in-unreal-engine](<https://dev.epicgames.com/documentation/unreal-engine/introduction-to-rendering-in-unreal-engine-for-unity-developers#rendering-in-unreal-engine>)
+后处理使用场景颜色及相关缓冲完成曝光、抗锯齿、色调映射等操作，最终得到适合显示的图像。
 
-原文：[UE 渲染管线（桌面端延迟渲染）](<https://www.yuque.com/u62694975/iaaa/ozbxcaz6quwou5ur>)
+<a id="ufb5e0b7a"></a>【Reference】<a id="PDU7u"></a>[https://dev.epicgames.com/documentation/unreal-engine/introduction-to-rendering-in-unreal-engine-for-unity-developers#rendering-in-unreal-engine](<https://dev.epicgames.com/documentation/unreal-engine/introduction-to-rendering-in-unreal-engine-for-unity-developers#rendering-in-unreal-engine>)

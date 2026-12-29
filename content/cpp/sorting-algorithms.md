@@ -77,5 +77,3 @@ int main()
     std::ranges::for_each(vec, [](const int a) {std::cout << a << " "; });
 }
 ```
-
-原文：[排序算法](<https://www.yuque.com/u62694975/iaaa/dvq44f3av82df43l>)

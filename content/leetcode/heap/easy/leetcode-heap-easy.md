@@ -39,5 +39,3 @@ vector<int> inventoryManagement(vector<int>& stock, int cnt)
     return res;
 }
 ```
-
-原文：[easy](<https://www.yuque.com/u62694975/iaaa/yqdwdfptic3ez88z>)

@@ -574,12 +574,10 @@ pNext 是 Vulkan 的结构体扩展机制
 1. <a id="ue212f21e"></a>每个结构体必须填写正确的 `sType`
 2. <a id="u224159f4"></a>最后一个结构体的 `pNext` 必须为 `nullptr`
 3. <a id="ufb6b7af1"></a>结构体生命周期必须覆盖 API 调用过程
-4. <a id="u8d73c99d"></a>不要将同一个结构体重复加入链
+4. <a id="u8d73c99d"></a>除非规范明确允许，同一类结构不要重复加入链
 5. <a id="u544541de"></a>不要错误地形成循环链表
 6. <a id="u20f79894"></a>不要使用已经离开作用域的局部变量
 7. <a id="u43a37604"></a>查询结构和启用结构不能随意混用
-8. <a id="u81ce6297"></a>同一类结构通常不应重复出现
-
 <a id="u3fbef557"></a>例如，以下结构体不能在调用前被销毁：
 
 <a id="t70Qa"></a>
@@ -2230,5 +2228,3 @@ Dynamic Rendering
 > <a id="u1e34e8ef"></a>
 >
 > <a id="u38977d8d"></a>第六章解决了如何查询和开启现代 Vulkan 功能，并使用 Dynamic Rendering 替代传统 Render Pass 与 Framebuffer 完成绘制的问题。
-
-原文：[EasyVulkan 第六章学习笔记](<https://www.yuque.com/u62694975/iaaa/douio0pyg8snnk8n>)

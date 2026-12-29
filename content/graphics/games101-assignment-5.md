@@ -59,11 +59,6 @@ for (int j = 0; j < scene.height; ++j)
                 // generate primary ray direction
                 float x = i;
                 float y = j;
-                // TODO: Find the x and y positions of the current pixel to get the direction
-                // vector that passes through it.
-                // Also, don't forget to multiply both of them with the variable *scale*, and
-                // x (horizontal) variable with the *imageAspectRatio*
-
                 // Rasterized Space -> NDC Space
                 float x_ndc = (x + 0.5f) / scene.width;
                 float y_ndc = (y + 0.5f) / scene.height;
@@ -103,10 +98,7 @@ rayTriangleIntersect（）
 bool rayTriangleIntersect(const Vector3f& v0, const Vector3f& v1, const Vector3f& v2, const Vector3f& orig,
 const Vector3f& dir, float& tnear, float& u, float& v)
 {
-    // TODO: Implement this function that tests whether the triangle
-    // that's specified bt v0, v1 and v2 intersects with the ray (whose
-    // origin is *orig* and direction is *dir*)
-    // Also don't forget to update tnear, u and v.
+
     Vector3f e1 = v1 - v0, e2 = v2 - v0, s = orig - v0;
     Vector3f s1 = crossProduct(dir, e2);
 
@@ -119,7 +111,7 @@ const Vector3f& dir, float& tnear, float& u, float& v)
 
     Vector3f s2 = crossProduct(s, e1);
     v     = dotProduct(s2, dir) * invS1dotE1;
-    if (v < 0.0f || v > 1.0f) return false;
+    if (v < 0.0f || u + v > 1.0f) return false;
 
     tnear = dotProduct(s2, e2) * invS1dotE1;
     if (tnear >= .0f) return true;
@@ -131,5 +123,3 @@ const Vector3f& dir, float& tnear, float& u, float& v)
 <a id="u55af10da"></a>附：结果图------
 
 <a id="u7324c1a6"></a><a id="u39c14c8d"></a><img src="/images/games101-assignment-5/games101-assignment-5-02.png" alt="" loading="lazy" style="max-width: 100%; height: auto">
-
-原文：[5](<https://www.yuque.com/u62694975/iaaa/vcqo0i8o7smmgqv7>)

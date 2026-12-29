@@ -32,13 +32,9 @@ mergeSort（）：
 
 
 sortList（）：
-	在主函数中，需要不断地将链表分为两半（通过递归调用），之后每一层递归都会调用mergeSort函数对当前分割出来的两个链表进行排序，直到最后合成回初始的链表
+在主函数中，需要不断地将链表分为两半（通过递归调用），之后每一层递归都会调用mergeSort函数对当前分割出来的两个链表进行排序，直到最后合成回初始的链表
 
 
-
-<font style="background-color:#F3BB2F;">解法二：归并排序（迭代）</font>
-
-<font style="color:#DF2A3F;">ps：这里我还没看明白，之后再补上....................</font>
 
 ```cpp
 class Solution

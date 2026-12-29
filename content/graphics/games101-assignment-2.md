@@ -30,8 +30,6 @@ insideTriangle（）
 ```cpp
 static bool insideTriangle(float x, float y, const Vector3f* _v)
 {   
-    // TODO : Implement this function to check if the point (x, y) is inside the triangle represented by _v[0], _v[1], _v[2]
-
     auto bar = computeBarycentric2D(x, y, _v);
     if (std::get<0>(bar) < 0 || std::get<1>(bar) < 0 || std::get<2>(bar) < 0)
         return false;
@@ -48,9 +46,6 @@ rasterize\_triangle（）
 ```cpp
 void rst::rasterizer::rasterize_triangle(const Triangle& t) {
     auto v = t.toVector4();
-
-    // TODO : Find out the bounding box of current triangle.
-    // iterate through the pixel and find if the current pixel is inside the triangle
 
     // Create Bounding Box
     float X_max = (std::max(std::max(v[0].x(), v[1].x()), v[2].x()));
@@ -80,5 +75,3 @@ void rst::rasterizer::rasterize_triangle(const Triangle& t) {
         }
 }
 ```
-
-原文：[2](<https://www.yuque.com/u62694975/iaaa/kac10rzqpbkt848b>)

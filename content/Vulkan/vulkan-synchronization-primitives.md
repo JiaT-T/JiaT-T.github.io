@@ -27,13 +27,13 @@ source: "https://www.yuque.com/u62694975/iaaa/eoz37blkm9xp59gy"
 <a id="GnCfD"></a>
 ## <span style="color: #DF2A3F">2. Semaphore（信号量）：GPU Queue 之间的同步</span>
 
-<a id="u6d4b588f"></a>Semaphore 用于 <strong>GPU 内部不同 Queue 之间</strong> 或者 <strong>同一 Queue 内不同提交（Submit）之间</strong> 的粗粒度同步。CPU 无法直接等待或触发它。
+<a id="u6d4b588f"></a>Semaphore 用于 <strong>GPU 内部不同 Queue 之间</strong> 或者 <strong>同一 Queue 内不同提交（Submit）之间</strong> 的粗粒度同步。对于二元信号量，CPU 无法直接通过主机等待或发信号的接口操作它。
 
 <a id="uf4c73944"></a>Vulkan 中的 Semaphore 分为两种：
 
 - <a id="ua391bcd1"></a><strong>Binary Semaphore（二元信号量）：</strong> 只有两种状态（Signaled/Unsignaled）。常用于交换链图像获取与渲染的同步。
 - <a id="u86e47488"></a><strong>Timeline Semaphore（时间轴信号量，Vulkan 1.2+）：</strong> 包含一个单调递增的 64 位整数值。当它的值大于或等于指定的等待值时，同步完成。它允许更灵活的粗粒度依赖管理（甚至支持 CPU 等待或增加其数值）。
-- <a id="u45f6f136"></a><strong>常见用途：</strong>`vkAcquireNextImageKHR`（获取交换链图像后触发 Semaphore） \$\\rightarrow\$`vkQueueSubmit`（等待该 Semaphore 产生后才开始渲染渲染管线）。
+- <a id="u45f6f136"></a><strong>常见用途：</strong>`vkAcquireNextImageKHR`（获取交换链图像后触发 Semaphore） →`vkQueueSubmit`（等待该 Semaphore 产生后才开始渲染）。
 - <a id="u2f02cb29"></a><strong>核心机制：</strong> 在 `vkQueueSubmit` 的 `VkSubmitInfo` 结构体中，分别填入 `pWaitSemaphores`（执行前需要等待谁）和 `pSignalSemaphores`（执行完后去触发谁）。
 
 <a id="mtCYA"></a>
@@ -76,5 +76,3 @@ source: "https://www.yuque.com/u62694975/iaaa/eoz37blkm9xp59gy"
 | <a id="uab136cf6"></a><strong>Semaphore</strong> | <a id="u2de277bc"></a><strong>GPU 与 GPU</strong> | <a id="u4117deb1"></a>Queue 之间 或 Submit 之间 | <a id="u99bb3d29"></a>粗 | <a id="u6f3be6d8"></a>等待 Image 可用、计算队列与渲染队列交替 |
 | <a id="u4be45198"></a><strong>Pipeline Barrier</strong> | <a id="u78d1a4be"></a><strong>GPU 内部</strong> | <a id="u7e6d4967"></a>同一 Queue 的 Command 之间 | <a id="u15e284a2"></a>细（管线阶段级） | <a id="u85a6662b"></a>资源读写保护、Texture Layout 转换 |
 | <a id="u75804ce0"></a><strong>Event</strong> | <a id="uf0a65ae2"></a><strong>GPU 内部</strong> | <a id="u1f57c8c7"></a>同一 Queue 的 Command 之间 | <a id="ud74f88c6"></a>精细（支持异步拆分） | <a id="ue67506a3"></a>消除复杂的依赖气泡、细粒度资源复用 |
-
-原文：[同步原语](<https://www.yuque.com/u62694975/iaaa/eoz37blkm9xp59gy>)

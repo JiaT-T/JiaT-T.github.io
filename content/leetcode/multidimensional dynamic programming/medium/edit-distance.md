@@ -33,11 +33,13 @@ summary = "编辑距离的解题思路与 C++ 实现。"
 + **上** = 删除（word1 少一个）
 + **左** = 插入（word2 少一个）
 
+```text
         j-1 	  j
 
 i-1   左上   上
 
 i      左   	 ?
+```
 
 ```cpp
 int minDistance(string word1, string word2)

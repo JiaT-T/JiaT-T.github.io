@@ -1,8 +1,9 @@
 ---
+summary: "比较 Whitted 光线追踪与蒙特卡洛路径追踪的次级射线生成方式、间接光照估计和采样成本。"
 title: "Whitted-style 光线追踪与 Monte Carlo 路径追踪的主要区别"
 date: 2026-05-14
 categories: ["图形学", "光线追踪"]
-tags: ["Ray-Tracing", "CG"]
+tags: ["Ray Tracing", "CG"]
 draft: false
 TocOpen: true
 ---

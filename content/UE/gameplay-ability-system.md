@@ -59,7 +59,7 @@ GameplayCue负责表现
 - <a id="uae625ac2"></a>GameplayEvent；
 - <a id="u686d8c88"></a>技能网络复制和预测。
 
-<a id="u7078253e"></a>一般让Actor实现`IAbilitySystemInterface`，通过`GetAbilitySystemComponent()`返回ASC。ASC既可以放在Character上，也可以放在PlayerState上。将ASC放在PlayerState上，可以让属性、技能和长时间冷却在角色死亡、换Pawn后继续存在。([Epic Games Developers](<https://dev.epicgames.com/documentation/en-us/unreal-engine/gameplay-ability-system-component-and-gameplay-attributes-in-unreal-engine?utm_source=chatgpt.com>))
+<a id="u7078253e"></a>一般让Actor实现`IAbilitySystemInterface`，通过`GetAbilitySystemComponent()`返回ASC。ASC既可以放在Character上，也可以放在PlayerState上。将ASC放在PlayerState上，可以让属性、技能和长时间冷却在角色死亡、换Pawn后继续存在。([Epic Games Developers](<https://dev.epicgames.com/documentation/en-us/unreal-engine/gameplay-ability-system-component-and-gameplay-attributes-in-unreal-engine>))
 
 <a id="63e39761"></a>
 #### ASC放在哪里
@@ -76,11 +76,9 @@ GameplayCue负责表现
 - <a id="u5c7c8346"></a>Pawn死亡重生后仍可保留等级、技能和冷却；
 - <a id="ue5250649"></a>需要处理PlayerState和新Pawn之间的初始化关系。
 
-<a id="ub8de908f"></a>面试中经常问：
-
 <a id="ud7f0b9ed"></a>玩家死亡并重新生成Character，技能冷却不应该重置，ASC应该放在哪里？
 
-<a id="ud4badcb2"></a>通常回答：放在PlayerState，PlayerState作为长期Owner，当前Character作为技能实际操作的Avatar。
+<a id="ud4badcb2"></a>放在PlayerState，PlayerState作为长期Owner，当前Character作为技能实际操作的Avatar。
 
 <a id="NHd98"></a>
 
@@ -190,12 +188,11 @@ CriticalRate
 Current MoveSpeed：420
 ```
 
-<a id="u85582519"></a>减速结束后，Current恢复到600，而Base没有改变。AttributeSet将属性集中管理，并支持属性复制、临时修改和变化回调。([Epic Games Developers](<https://dev.epicgames.com/documentation/en-us/unreal-engine/gameplay-attributes-and-attribute-sets-for-the-gameplay-ability-system-in-unreal-engine?utm_source=chatgpt.com>))
+<a id="u85582519"></a>减速结束后，Current恢复到600，而Base没有改变。AttributeSet将属性集中管理，并支持属性复制、临时修改和变化回调。([Epic Games Developers](<https://dev.epicgames.com/documentation/en-us/unreal-engine/gameplay-attributes-and-attribute-sets-for-the-gameplay-ability-system-in-unreal-engine>))
 
 <a id="a02001d5"></a>
 #### 常见回调
 
-<a id="preattributechange"></a>
 ##### PreAttributeChange
 
 <a id="uc31fc131"></a>属性变化前执行，常用于限制范围：
@@ -217,7 +214,6 @@ void UMyAttributeSet::PreAttributeChange(
 
 <a id="u0a56f31a"></a>不建议在这里处理死亡、受击等复杂玩法反应。
 
-<a id="postgameplayeffectexecute"></a>
 ##### PostGameplayEffectExecute
 
 <a id="uc0ee657b"></a>Instant GameplayEffect完成修改后执行，适合：
@@ -261,7 +257,6 @@ void UMyAttributeSet::PreAttributeChange(
 <a id="9968dcae"></a>
 #### Modifier、MMC与Execution Calculation
 
-<a id="modifier"></a>
 ##### Modifier
 
 <a id="u24e8064b"></a>适合简单数值操作：
@@ -273,7 +268,6 @@ AttackPower + 20
 MoveSpeed × 0.7
 ```
 
-<a id="mmc"></a>
 ##### MMC
 
 <a id="u2b69c4d6"></a>`UGameplayModMagnitudeCalculation`用于计算一个Modifier的Magnitude。
@@ -285,9 +279,8 @@ MoveSpeed × 0.7
 护盾值 = 技能等级 × 50 + 法术强度 × 0.6
 ```
 
-<a id="ufcc97220"></a>它主要负责“算出一个数”，然后交给Modifier使用。([Epic Games Developers](<https://dev.epicgames.com/documentation/unreal-engine/API/Plugins/GameplayAbilities/UGameplayModMagnitudeCalculation/CalculateBaseMag-?lang=en-US&utm_source=chatgpt.com>))
+<a id="ufcc97220"></a>它主要负责“算出一个数”，然后交给Modifier使用。([Epic Games Developers](<https://dev.epicgames.com/documentation/unreal-engine/API/Plugins/GameplayAbilities/UGameplayModMagnitudeCalculation/CalculateBaseMag-?lang=en-US>))
 
-<a id="execution-calculation"></a>
 ##### Execution Calculation
 
 <a id="u7cffbec5"></a>`UGameplayEffectExecutionCalculation`适合复杂计算，并且可以一次输出多个属性修改。
@@ -305,13 +298,9 @@ MoveSpeed × 0.7
 → 同时产生生命削减、韧性削减和吸血
 ```
 
-<a id="u02f8257c"></a>Execution可以读取来源和目标的属性快照，再向输出中添加多个Modifier。([Epic Games Developers](<https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Plugins/GameplayAbilities/UGameplayEffectExecutionCalculat-/Execute?utm_source=chatgpt.com>))
-
-<a id="u8d34d6ef"></a>面试中经常问：
+<a id="u02f8257c"></a>Execution可以读取来源和目标的属性快照，再向输出中添加多个Modifier。([Epic Games Developers](<https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Plugins/GameplayAbilities/UGameplayEffectExecutionCalculat-/Execute>))
 
 <a id="u01d8d954"></a>MMC和Execution Calculation有什么区别？
-
-<a id="u5ed03d68"></a>可以回答：
 
 <a id="u6dc50fbe"></a>MMC通常为一个Modifier计算Magnitude，更适合可复用的单值公式；Execution Calculation适合一次执行涉及来源属性、目标属性、多步判断和多个输出的复杂公式，例如伤害结算。
 
@@ -514,9 +503,9 @@ GameplayCue负责播放受击火花和音效
 ---
 
 <a id="65d23403"></a>
-## 二、用你的近战攻击项目理解GAS
+## 二、用近战攻击理解GAS
 
-<a id="uacd448aa"></a>假设把你现在UE5 RPG项目里的近战攻击改成GAS，可以设计成下面这样。
+<a id="uacd448aa"></a>假设把UE5 RPG项目里的近战攻击改成GAS，可以设计成下面这样。
 
 <a id="099197a4"></a>
 ### 1. 按下攻击键
@@ -671,7 +660,6 @@ Montage完成
 
 <a id="ue6777b4e"></a>GAS并不是让客户端直接决定伤害，而是在<strong>服务器权威</strong>的基础上，提供本地预测来改善操作手感。
 
-<a id="local-predicted"></a>
 ### Local Predicted
 
 <a id="u9e89ad3d"></a>玩家按下翻滚时：
@@ -707,7 +695,7 @@ Montage完成
 - <a id="ue03612b4"></a>只在服务端完成的被动结算；
 - <a id="ub7402736"></a>不需要客户端即时响应的逻辑。
 
-<a id="u0a901bb9"></a>需要注意：可预测的非Instant GE通常更容易在服务器拒绝时回滚，而伤害等Instant属性变化不能简单依赖同样的回滚方式。因此通常让客户端预测动作、动画和部分状态，最终伤害仍由服务器权威确认。([Epic Games Developers](<https://dev.epicgames.com/documentation/en-us/unreal-engine/understanding-the-unreal-engine-gameplay-ability-system?utm_source=chatgpt.com>))
+<a id="u0a901bb9"></a>需要注意：可预测的非Instant GE通常更容易在服务器拒绝时回滚，而伤害等Instant属性变化不能简单依赖同样的回滚方式。因此通常让客户端预测动作、动画和部分状态，最终伤害仍由服务器权威确认。([Epic Games Developers](<https://dev.epicgames.com/documentation/en-us/unreal-engine/understanding-the-unreal-engine-gameplay-ability-system>))
 
 <a id="bhBb5"></a>
 
@@ -718,7 +706,6 @@ Montage完成
 
 <a id="u5ff46851"></a>GAS提供三种Ability Instancing Policy。
 
-<a id="non-instanced"></a>
 ### Non-Instanced
 
 <a id="u53b3c702"></a>使用Ability的CDO执行，不生成实例。
@@ -736,7 +723,6 @@ Montage完成
 
 <a id="u1d3e9832"></a>适合大规模单位频繁执行、且完全无状态的简单能力。
 
-<a id="instanced-per-actor"></a>
 ### Instanced Per Actor
 
 <a id="u0246bf04"></a>每个Actor持有一个Ability实例，多次执行重复使用。
@@ -753,7 +739,6 @@ Montage完成
 
 <a id="u7b6bf982"></a>大多数角色技能可以优先考虑这一策略。
 
-<a id="instanced-per-execution"></a>
 ### Instanced Per Execution
 
 <a id="u637e22bb"></a>每次激活都创建一个新实例。
@@ -856,5 +841,3 @@ Health -= Damage;
 ## 六、总结GAS：
 
 <a id="u1f4ea890"></a><strong>GAS以ASC为中枢，用GA组织行为流程，用GE修改Attribute和Tag，用AbilityTask处理跨帧时序，用GameplayCue分离表现，并通过服务器权威与本地预测支持多人游戏。</strong>
-
-原文：[GAS](<https://www.yuque.com/u62694975/iaaa/ram4tq4ttst4qpgi>)

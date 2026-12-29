@@ -25,9 +25,24 @@ theme = "PaperMod"
 [[module.mounts]]
     source = "static"
     target = "static"
+    # 旧笔记的对话截图仅留作本地资料，避免通过原图地址继续发布。
+    files = [
+        "! images/cpp-fundamentals/cpp-fundamentals-01.png",
+        "! images/directx-raytracing-notes/directx-raytracing-notes-0[1-6].png",
+        "! images/directx12-hresult/directx12-hresult-0[1-9].png",
+        "! images/directx12-hresult/directx12-hresult-1[0-9].png",
+        "! images/directx12-hresult/directx12-hresult-20.png",
+    ]
 [[module.mounts]]
     source = "static/images"
     target = "assets/images"
+    files = [
+        "! cpp-fundamentals/cpp-fundamentals-01.png",
+        "! directx-raytracing-notes/directx-raytracing-notes-0[1-6].png",
+        "! directx12-hresult/directx12-hresult-0[1-9].png",
+        "! directx12-hresult/directx12-hresult-1[0-9].png",
+        "! directx12-hresult/directx12-hresult-20.png",
+    ]
 
 [params]
     env = "production"

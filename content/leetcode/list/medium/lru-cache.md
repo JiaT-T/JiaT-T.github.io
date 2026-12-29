@@ -29,20 +29,20 @@ summary = "LRU 缓存的解题思路与 C++ 实现。"
 
 然后开始定义 **get** 函数：
 
-    - 如果哈希表内能够找到对应的key，那么就认为这个元素被访问了一次，因此也就需要将其放在链表的尾部，这里可以通过key在哈希表中找到对应的iterator
-    - splice（）函数的语法之一（移动单个节点）：
-                    * **void splice(const_iterator pos, list& other, const_iterator it);**
-    -  将 `other` 链表中由 `it` 指向的那个元素剪切到 `this` 链表的 `pos` 位置
+- 如果哈希表内能够找到对应的key，那么就认为这个元素被访问了一次，因此也就需要将其放在链表的尾部，这里可以通过key在哈希表中找到对应的iterator
+- splice（）函数的语法之一（移动单个节点）：
+  * **void splice(const_iterator pos, list& other, const_iterator it);**
+-  将 `other` 链表中由 `it` 指向的那个元素剪切到 `this` 链表的 `pos` 位置
 
 
 
 最后实现 **put** 函数：
 
-    - 这里有两种情况需要处理：1.当前key已经存在	2.容量已满
-    - 1.key重复：
-        * 意味着需要覆写之前的value，将其移至list尾部，这里还是使用到splice（）
-    - 2.容量已满：
-        * 此时需要删除头节点，直接pop_front()即可；同时也要同步删除哈希表中对应的元素
+- 这里有两种情况需要处理：1.当前key已经存在	2.容量已满
+- 1.key重复：
+  * 意味着需要覆写之前的value，将其移至list尾部，这里还是使用到splice（）
+- 2.容量已满：
+  * 此时需要删除头节点，直接pop_front()即可；同时也要同步删除哈希表中对应的元素
 
 最后将新插入的元素添加到两个容器即可
 

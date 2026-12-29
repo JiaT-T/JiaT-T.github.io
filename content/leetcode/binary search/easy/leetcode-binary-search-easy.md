@@ -16,7 +16,7 @@ summary = "搜索插入位置的解题思路与 C++ 实现。"
 
 定义左闭右开区间
 
-当left = right时，意味着值被找到了
+当left = right时，意味着插入位置找到了
 
 ```cpp
 int searchInsert(vector<int>& nums, int target)

@@ -52,5 +52,3 @@ int rob(vector<int>& nums)
     return std::max(res1, res2);
 }
 ```
-
-来源：[语雀原笔记](https://www.yuque.com/u62694975/iaaa/ixw7uw6xa05tg08k)

@@ -75,5 +75,3 @@ private :
     int dir[4][2] = {0, 1, 1, 0, -1, 0, 0, -1};
 };
 ```
-
-来源：[语雀原笔记](https://www.yuque.com/u62694975/iaaa/hctg06pbe24l2mdq)

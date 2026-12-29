@@ -88,6 +88,8 @@ $$
 
 ### 1. 漫反射
 
+这里的 Irradiance Map 已经包含了 Lambert 漫反射的 $1/\pi$ 系数。如果存储的是上面的辐照度积分 $I$，运行时还需要除以 $\pi$。
+
 $$
 \text{Diffuse} = \text{TextureCube}(\text{IrradianceMap}, \mathbf{n}) \times \text{Albedo}
 $$

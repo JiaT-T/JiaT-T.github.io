@@ -37,5 +37,3 @@ int largestPerimeter(vector<int>& nums)
     return 0;
 }
 ```
-
-来源：[语雀原笔记](https://www.yuque.com/u62694975/iaaa/ne188hgk5rxky939)

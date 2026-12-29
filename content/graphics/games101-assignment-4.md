@@ -22,7 +22,7 @@ recursive\_bezier（）
 ```cpp
 cv::Point2f recursive_bezier(const std::vector<cv::Point2f> &control_points, float t) 
 {
-    // TODO: Implement de Casteljau's algorithm
+
     if (control_points.size() == 1) return control_points.front();
 
     std::vector<cv::Point2f> next_points;
@@ -42,8 +42,7 @@ bezier（）
 ```cpp
 void bezier(const std::vector<cv::Point2f> &control_points, cv::Mat &window) 
 {
-    // TODO: Iterate through all t = 0 to t = 1 with small steps, and call de Casteljau's 
-    // recursive Bezier algorithm.
+
     for (double t = 0; t <= 1; t += 0.0001)
         {
             auto point = recursive_bezier(control_points, t);
@@ -56,16 +55,13 @@ void bezier(const std::vector<cv::Point2f> &control_points, cv::Mat &window)
 
 <a id="u67091c20"></a>Extra：为曲线添加反走样
 
-<a id="ub51d53bc"></a>我们在循环中所计算的坐标是有零1有整的，比如（10.2，15.8），但是程序会把它转换为距离最近的整数（10，16），这也是锯齿产生的原因
+<a id="ub51d53bc"></a>我们在循环中所计算的坐标是有零有整的，比如（10.2，15.8），但是这里直接传给 `window.at` 会截掉小数部分，变成（10，15），这也是锯齿产生的原因
 
 <a id="ELbVL"></a>
 bezier（）
 ```cpp
 void bezier(const std::vector<cv::Point2f> &control_points, cv::Mat &window) 
 {
-    // TODO: Iterate through all t = 0 to t = 1 with small steps, and call de Casteljau's 
-    // recursive Bezier algorithm.
-
     for (double t = 0; t <= 1; t += 0.0001) 
         {
             int color = 0;
@@ -107,5 +103,3 @@ void bezier(const std::vector<cv::Point2f> &control_points, cv::Mat &window)
 <a id="u0a89b312"></a>1.先对当前坐标取整，并计算包围着当前的的四个点（2x2采样）
 
 <a id="u77766fa0"></a>2.通过遍历，分别计算distance并赋予颜色值（取最大值）
-
-原文：[4](<https://www.yuque.com/u62694975/iaaa/fwq5chksbcy7lq6v>)

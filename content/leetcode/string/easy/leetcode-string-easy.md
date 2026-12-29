@@ -50,5 +50,3 @@ string addStrings(string num1, string num2)
     return res;
 }
 ```
-
-原文：[easy](<https://www.yuque.com/u62694975/iaaa/szdzq62cywq3al39>)

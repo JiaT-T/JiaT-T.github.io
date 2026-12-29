@@ -28,6 +28,7 @@ summary = "搜索二维矩阵 II的解题思路与 C++ 实现。"
 
 
 <img src="/images/leetcode-matrix-medium/leetcode-matrix-medium-02.png" width="670" title="" crop="0,0,1,1" id="u3701ace6" class="ne-image" alt="有序矩阵与搜索图的对应关系，以及从右上角向较小或较大元素移动的方向" loading="lazy" decoding="async" height="495">
+
 ```cpp
 
 bool searchMatrix(vector<vector<int>>& matrix, int target)

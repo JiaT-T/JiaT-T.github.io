@@ -39,5 +39,3 @@ bool isBalanced(TreeNode* root)
     return res;
 }
 ```
-
-来源：[语雀原笔记](https://www.yuque.com/u62694975/iaaa/ra46ilsmcmakspvr)

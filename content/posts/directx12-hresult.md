@@ -11,141 +11,115 @@ yuque_slug: "rhd7wb13tid8hgze"
 source: "https://www.yuque.com/u62694975/iaaa/rhd7wb13tid8hgze"
 ---
 
-<a id="9b766925"></a>
-### 核心概念：什么是 HRESULT？ (The Why)
+## 如何判断 HRESULT 表示成功还是失败？
 
-<a id="u1da5dcf4"></a>从技术上讲，`HRESULT` 是一个 <strong>32位整数</strong>（`long`），它是 COM (Component Object Model) 组件的标准返回值。DirectX 是基于 COM 构建的，所以沿用了这一标准。
+从技术上讲，`HRESULT` 是一个 <strong>32位整数</strong>（`long`），它是 COM (Component Object Model) 组件的标准返回值。DirectX 是基于 COM 构建的，所以沿用了这一标准。
 
-<a id="ub3c6201d"></a>`HRESULT` 是与图形硬件沟通的第一道防线，它是 API 调用的“心跳报告”。
+在 DirectX 12 和 Windows COM 编程中，它不仅记录“出错了”，还记录“错哪了”甚至“成功了但有些小状况”。判断调用是否失败用 `FAILED(hr)`，判断成功用 `SUCCEEDED(hr)`。有些接口还会返回 `S_FALSE` 等非零成功状态，需要根据接口约定继续区分。
 
-<a id="u564874ce"></a>在 D3D12 中，几乎所有的 API 调用（创建设备、分配内存、编译着色器）都会返回一个 `HRESULT`。如果你忽略它，你就是在蒙眼狂奔。
+我们通常用 16 进制来看它，比如常见的失败代码 `0x80070057`。最高位为 1，表示失败。来源字段为 7，对应 Win32。低 16 位为 `0x0057`，即十进制 87，对应参数错误。这也是 `E_INVALIDARG` 的值。排查时先记录原始返回值和调用位置，再检查参数组合与调试层输出。[HRESULT 的位字段说明](https://learn.microsoft.com/en-us/windows/win32/com/structure-of-com-error-codes)
 
-<a id="ufc40ff52"></a><strong>HRESULT 是一个变量类型（C++中的 </strong>`long`<strong>），它是 Windows 编程中用来记录函数执行结果（包括错误类型、成功状态）的标准载体。</strong>
+```cpp
+struct DxError {
+    HRESULT hr;
+    const char* operation;
+};
 
-<a id="u0d0dbce6"></a>在 DirectX 12 和 Windows COM 编程中，它不仅记录“出错了”，还记录“错哪了”甚至“成功了但有些小状况”。
+void ThrowIfFailed(HRESULT hr, const char* operation) {
+    if (FAILED(hr)) {
+        throw DxError{hr, operation};
+    }
+}
+```
 
-<a id="u7767eb7c"></a>在 C++ 的头文件定义中，它其实就是一个 32 位的整数：  typedef long HRESULT;所以，当你看到 HRESULT hr = ... 时，你本质上是在存一个数字。 但是，这个数字并不是随机生成的，它像一个<strong>“比特位地图”</strong>。
+抛出异常会中断当前初始化路径，控制流转到匹配的 `catch`。这可以避免设备创建失败后继续解引用空指针。对不返回 `HRESULT` 的命令录制接口，还要结合调试层检查参数与资源状态。
 
-<a id="3af2e8ca"></a>
-### 2. 它的内部结构（为什么它是 32 位的？）
+## 设备创建与 COM 接口
 
-<a id="u5b542639"></a>虽然它只是一个整数，但它的 32 个二进制位（bit）被划分成了三个特定的区域。这就好比身份证号码，每一段数字都有特定含义。
+```cpp
+Microsoft::WRL::ComPtr<ID3D12Device> device;
+ThrowIfFailed(
+    D3D12CreateDevice(nullptr, D3D_FEATURE_LEVEL_11_0,
+                      IID_PPV_ARGS(device.GetAddressOf())),
+    "D3D12CreateDevice");
+```
 
-<a id="u42fc4fcd"></a>我们通常用 16 进制来看它，比如常见的失败代码 `0x80070057`：
+GUID ：  它本质上是一个 <strong>128位 (16字节)</strong> 的超大整数， 是每一个组件的“身份证”。COM 用 GUID 标识接口。这里的 [IID_PPV_ARGS](https://learn.microsoft.com/en-us/windows/win32/api/combaseapi/nf-combaseapi-iid_ppv_args) 根据输出指针类型生成接口 ID 和输出参数，减少手写两者时类型不匹配的风险。
 
-- <a id="u3ae41162"></a><strong>第 31 位 (Severity - 严重性)</strong>：<strong>最重要的一位！</strong>
+换成裸指针写法，假设传入的是 `&rawDevice`，这里的 `rawDevice` 是一个 `ID3D12Device*` 类型的裸指针。`&rawDevice` 的类型就是 `ID3D12Device**`，解引用两次得到的类型就是 `ID3D12Device`，这样 `__uuidof` 就知道该取哪个接口的 GUID 了。
 
-<ul data-yuque-indent="1" style="margin-left: 2em"><li id="u02c78685"><code id="u7e73f3d6"><span id="ua96e150d">0</span></code><span id="u1b0b9097"> = 成功 (Success)</span></li><li id="u4f5e57e9"><code id="ub53c9fd1"><span id="ua2579bce">1</span></code><span id="u196a6ad0"> = 失败 (Fail)</span></li><li id="u4916511b"><span id="u559e551b">这就是为什么所有的错误代码（如 </span><code id="ubc5ea377"><span id="ufa57c520">0x8...</span></code><span id="u683f4d32">）开头都是 8（二进制 </span><code id="uf8a06da1"><span id="udf6eed64">1000...</span></code><span id="u68ef1b36">），因为第 31 位是 1。</span></li></ul>
+| 用法 | 对应场景 |
+| --- | --- |
+| `resource.Get()` | 借用已存在的 `ID3D12Resource*`，例如创建视图或记录资源屏障 |
+| `resource.GetAddressOf()` | 提供 `ID3D12Resource**` 输出位置，常用于初始化空指针 |
+| `resource.ReleaseAndGetAddressOf()` | 确认可以放弃旧引用后，先释放再接收新的接口 |
 
-- <a id="u524db7eb"></a><strong>第 16-30 位 (Facility - 来源)</strong>：表示是谁报错的。
+## 窗口、交换链和描述符
 
-<ul data-yuque-indent="1" style="margin-left: 2em"><li id="u8f668807"><span id="u36fb31af">比如 </span><code id="ud26a08f6"><span id="u4c9188e5">0x007</span></code><span id="u393e2425"> 代表 Win32 API，</span><code id="ufbb37916"><span id="u86e287a2">0x87A</span></code><span id="u872415e8"> 代表 DXGI (DirectX Graphics Infrastructure)。</span></li></ul>
+Win32 初始化时，`WNDCLASS` 指定窗口过程、实例和类名。调用 `RegisterClass` 注册窗口类，使用 `AdjustWindowRect` 根据目标客户区反推窗口尺寸，再通过 `CreateWindow` 创建窗口。渲染分辨率通常依据客户区尺寸设置。
 
-- <a id="u6cd54154"></a><strong>第 0-15 位 (Code - 具体代码)</strong>：具体的错误原因。
+交换链就好比观众在看 A 黑板，而这时候你在写 B 黑板，之后再把两块黑板调换位置。
 
-<ul data-yuque-indent="1" style="margin-left: 2em"><li id="u83469258"><span id="ud66278e7">比如 </span><code id="uc6c4e09a"><span id="uad289e96">5</span></code><span id="u2d8a70e0"> 代表 "Access Denied" (拒绝访问)，</span><code id="u6fa18b57"><span id="u02c30f10">57</span></code><span id="u6115011b"> 代表 "Invalid Argument" (参数无效)。</span></li></ul>
+交换链管理多张后台缓冲区。通过 `GetBuffer` 取得资源，给每张缓冲区创建 RTV。深度与模板数据通常放在单独的资源中，并通过 DSV 访问。资源存放数据，视图描述格式及访问范围，CPU 描述符句柄定位描述符堆中的具体条目。
 
-<a id="uad7b634d"></a><strong>throw</strong>的含义：
+```cpp
+const UINT stride = device->GetDescriptorHandleIncrementSize(
+    D3D12_DESCRIPTOR_HEAP_TYPE_RTV);
+auto rtv = rtvHeap->GetCPUDescriptorHandleForHeapStart();
+rtv.ptr += static_cast<SIZE_T>(backBufferIndex) * stride;
+device->CreateRenderTargetView(backBuffer.Get(), nullptr, rtv);
+```
 
-<a id="u7e393ee7"></a><a id="ua3f2fe88"></a><img src="/images/directx12-hresult/directx12-hresult-01.png" alt="" loading="lazy" style="max-width: 100%; height: auto">
+描述符步长取决于设备和堆类型。同样，MSAA 支持情况要按格式与样本数查询。对 `DXGI_FORMAT_R8G8B8A8_UNORM` 查询到可用的 4 倍采样级别，不能推断 HDR 或深度格式也支持相同配置。
 
-<a id="u0772ce88"></a>GUID ：  它本质上是一个 <strong>128位 (16字节)</strong> 的超大整数， 是每一个组件的“身份证”
+```cpp
+D3D12_FEATURE_DATA_MULTISAMPLE_QUALITY_LEVELS msaa{};
+msaa.Format = DXGI_FORMAT_R8G8B8A8_UNORM;
+msaa.SampleCount = 4;
+msaa.Flags = D3D12_MULTISAMPLE_QUALITY_LEVELS_FLAG_NONE;
+ThrowIfFailed(device->CheckFeatureSupport(
+    D3D12_FEATURE_MULTISAMPLE_QUALITY_LEVELS, &msaa, sizeof(msaa)),
+    "CheckFeatureSupport");
+// 只有 NumQualityLevels 非零时，才有可选的质量等级。
+```
 
-<a id="ud5c8878d"></a><strong> IID\_PPV\_ARGS  ：</strong>
+## 录制命令与转换资源状态
 
-<a id="u93973540"></a>实现代码：#define IID\_PPV\_ARGS(ppType)  \_\_uuidof(\*\*<strong>(ppType)), (void\*\*</strong>)(ppType)
+CPU 使用命令列表（List）作为工具，将指令记录在分配器（Allocator）提供的内存上，最后将关闭后的命令列表交给队列（Queue）去执行。直接向后台缓冲区绘制时，先把它从 `PRESENT` 转至 `RENDER_TARGET`，绘制完毕后切回 `PRESENT`，再提交和显示。
 
-<a id="u1bb5cdb3"></a>1.自动获取GUID，防止自己手误填错；
+创建深度缓冲时可指定优化清除值 `D3D12_CLEAR_VALUE`，格式与清除使用的视图匹配。若资源初始状态为 `COMMON`，首次作为可写深度缓冲使用前，需要转换为 `DEPTH_WRITE`。
 
-<a id="ua41d2b41"></a>/\*假设你传入的是 &amp;device：
+```cpp
+auto barrier = CD3DX12_RESOURCE_BARRIER::Transition(
+    depthStencilBuffer.Get(), D3D12_RESOURCE_STATE_COMMON,
+    D3D12_RESOURCE_STATE_DEPTH_WRITE);
+commandList->ResourceBarrier(1, &barrier);
+```
 
-<a id="uf258d1a0"></a>1）device 的类型是 ID3D12Device\*（指向设备的指针）。
+## Fence 与帧资源复用 {#fence}
 
-<a id="u5066d0e2"></a>2）ppType (也就是 &amp;device) 的类型是 ID3D12Device\*\*（指向指针的指针）。
+CPU 完成命令提交时，GPU 可能还在读取常量缓冲区或执行命令。为每份帧资源保存提交时的 Fence 值，只有在即将复用它时才检查进度。下面假定 `eventHandle` 是已创建的自动重置事件，且应用使用单调递增的队列信号值。
 
-<a id="ue0cc2d82"></a>3）\*(ppType) 解引用一次，变成了 ID3D12Device\*。
+```cpp
+// 提交这一帧的命令后记录完成标记。
+frame.fenceValue = ++nextFenceValue;
+ThrowIfFailed(queue->Signal(fence.Get(), frame.fenceValue), "Signal");
 
-<a id="u13f64a04"></a>4）\*\*(ppType) 再解引用一次，变成了 ID3D12Device (类型本身)。
+// 下次准备复用这份帧资源时再检查。
+if (fence->GetCompletedValue() < frame.fenceValue) {
+    ThrowIfFailed(fence->SetEventOnCompletion(frame.fenceValue, eventHandle),
+                  "SetEventOnCompletion");
+    if (WaitForSingleObject(eventHandle, INFINITE) != WAIT_OBJECT_0) {
+        throw std::runtime_error("Fence wait failed");
+    }
+}
+ThrowIfFailed(frame.allocator->Reset(), "Allocator reset");
+```
 
-<a id="u4c3fd156"></a>结论：\_\_uuidof 直接去查<strong>“你传入的这个变量所属的类型”</strong>的身份证号。 如果你传的是 device，它就自动填 ID3D12Device 的 GUID。你根本没有机会填错\*/
+若每次提交后立即等待，CPU 与 GPU 的工作会被串行化。有了多份帧资源，在提交了第一帧的命令之后，CPU 不会傻等，而是去填写第二帧与第三帧的命令，只有要复用第一帧的资源时才需要确认 GPU 是否已经用完。交换链的缓冲数量和应用维护的帧资源数量是两个概念。工程中还应单独处理设备移除和等待失败。[基于 Fence 管理资源](https://learn.microsoft.com/en-us/windows/win32/direct3d12/fence-based-resource-management)
 
-<a id="u459963fa"></a>2.进行类型转换，返回指向函数的指针
+## 模板测试案例：平面镜
 
-<a id="ue630d15a"></a><strong>Fence</strong>:
+先将可见镜面区域写入模板缓冲，再按镜面所在的平面构造反射变换。镜像物体使用独立的渲染层和光照常量，模板测试限制它们只在镜面区域通过。反射会改变三角形绕序，需要同步检查背面剔除设置。镜面可以任意朝向，反射矩阵由平面方程决定。
 
-<a id="u057b1d89"></a>实质： Fence 本质上就是一个所有的 CPU 和 GPU 都能访问的 64位整数 (`UINT64`)
-
-<a id="ufd7b9268"></a>e.g.   1.<a id="uc995e86f"></a><img src="/images/directx12-hresult/directx12-hresult-02.png" alt="" loading="lazy" style="max-width: 100%; height: auto"><a id="u3936e926"></a><img src="/images/directx12-hresult/directx12-hresult-03.png" alt="" loading="lazy" style="max-width: 100%; height: auto">
-
-<a id="u938e8ceb"></a>2.
-
-<a id="u17f3b925"></a><a id="uc226ff29"></a><img src="/images/directx12-hresult/directx12-hresult-04.png" alt="" loading="lazy" style="max-width: 100%; height: auto"><a id="udb8e8710"></a><img src="/images/directx12-hresult/directx12-hresult-05.png" alt="" loading="lazy" style="max-width: 100%; height: auto">
-
-<a id="u4066a9ce"></a>ps：这个方法是强制刷新命令队列，cpu会一直对单帧的绘制进行等待；后面用到了其他的方法，叫做双缓冲或三缓冲，意思是在提交了第一帧的命令之后，CPU不会傻等，而是去填写第二帧与第三帧命令，此时只有当第一帧还没有绘制完时，CPU才会等待
-
-<a id="ufb5e983a"></a><strong>获取描述符大小：</strong>
-
-<a id="ub53a2890"></a>作用：<a id="u55375e0c"></a><img src="/images/directx12-hresult/directx12-hresult-06.png" alt="" loading="lazy" style="max-width: 100%; height: auto">
-
-<a id="uc838e021"></a><strong>设置MSAA抗锯齿属性</strong>：
-
-<a id="ua09079f1"></a>flag：
-
-<a id="u0f2ff304"></a><a id="u60a8726b"></a><img src="/images/directx12-hresult/directx12-hresult-07.png" alt="" loading="lazy" style="max-width: 100%; height: auto">
-
-<a id="u47577040"></a>D3D12 的硬件兼容性检查非常严格。
-
-- <a id="u0b5a5a17"></a>你不能直接问“支持 MSAA 吗？”
-- <a id="u1451e194"></a>你必须精确地问：“对于 <strong>R8G8B8A8</strong> 这种颜色格式，做 <strong>4倍</strong> 采样，你支不支持？”
-- <a id="ua46b3ac1"></a>如果你换了颜色格式（比如 `DXGI_FORMAT_R16G16B16A16_FLOAT` HDR格式），你得重新问一次，因为显卡可能支持普通颜色的 MSAA，但不支持 HDR 颜色的 MSAA。
-
-<a id="u720696f0"></a><strong>命令队列和命令列表</strong>
-
-<a id="u35fd2e05"></a><a id="u8475330e"></a><img src="/images/directx12-hresult/directx12-hresult-08.png" alt="" loading="lazy" style="max-width: 100%; height: auto">
-
-<a id="ub98439f8"></a>CPU 使用命令列表（List）作为工具，将指令数据写死在分配器（Allocator）提供的内存上，最后将整块内存的引用交给队列（Queue）去执行
-
-<a id="u24555bb0"></a><strong>交换链：</strong>
-
-<a id="ufb8c471f"></a><a id="u677fabe6"></a><img src="/images/directx12-hresult/directx12-hresult-09.png" alt="" loading="lazy" style="max-width: 100%; height: auto">
-
-<a id="u929ea2ad"></a><span style="color: rgb(25, 27, 31); background-color: rgb(244, 246, 249)">交换链本质就是观众在看A黑板而这时候你在写B黑板，之后在把B黑板调换位置，观众永远能看见完整画面</span>
-
-<a id="u9a99fe6c"></a><strong><span style="color: rgb(25, 27, 31); background-color: rgb(244, 246, 249)">CD3DX12\_CLEAR\_VALUE optClear</span></strong><span style="color: rgb(25, 27, 31); background-color: rgb(244, 246, 249)">：</span>
-
-<a id="u7f365291"></a><a id="uc287a13b"></a><img src="/images/directx12-hresult/directx12-hresult-10.png" alt="" loading="lazy" width="700" height="261" style="max-width: 100%; height: auto">
-
-<a id="udbb5e396"></a><strong>资源的转换：</strong>
-
-<a id="ucfbd8ea4"></a><a id="u52678255"></a><img src="/images/directx12-hresult/directx12-hresult-11.png" alt="" loading="lazy" style="max-width: 100%; height: auto">
-
-<a id="ud1cde668"></a>关于为什么每次使用comptr类型变量都要调用Get（）方法：
-
-<a id="ubd7eedcf"></a><a id="u7d414d1f"></a><img src="/images/directx12-hresult/directx12-hresult-12.png" alt="" loading="lazy" style="max-width: 100%; height: auto"><a id="u2b422304"></a><img src="/images/directx12-hresult/directx12-hresult-13.png" alt="" loading="lazy" style="max-width: 100%; height: auto"><a id="u122b89fd"></a><img src="/images/directx12-hresult/directx12-hresult-14.png" alt="" loading="lazy" style="max-width: 100%; height: auto">
-
-<a id="u2967cab4"></a><strong>窗口的初始化：</strong>
-
-<a id="u7d6c6e45"></a>在 Windows 中，你不能直接说“给我个窗口”。你必须先填写一张详细的“申请表”，定义这个窗口的行为和长相：WNDCLASS wc;
-
-<a id="u7a94585b"></a><a id="ubad6968c"></a><img src="/images/directx12-hresult/directx12-hresult-15.png" alt="" loading="lazy" style="max-width: 100%; height: auto"><a id="u9af8d13e"></a><img src="/images/directx12-hresult/directx12-hresult-16.png" alt="" loading="lazy" style="max-width: 100%; height: auto"><a id="ufe0447d0"></a><img src="/images/directx12-hresult/directx12-hresult-17.png" alt="" loading="lazy" style="max-width: 100%; height: auto">
-
-<a id="u690489eb"></a><strong>为什么rtv和dsv要用句柄访问而不是直接使用堆上的数据</strong>：
-
-<a id="ua3b38fc4"></a><a id="ub14d8276"></a><img src="/images/directx12-hresult/directx12-hresult-18.png" alt="" loading="lazy" style="max-width: 100%; height: auto"><a id="uad404180"></a><img src="/images/directx12-hresult/directx12-hresult-19.png" alt="" loading="lazy" style="max-width: 100%; height: auto"><a id="ueddc9e94"></a><img src="/images/directx12-hresult/directx12-hresult-20.png" alt="" loading="lazy" style="max-width: 100%; height: auto">
-
-<a id="uad17e119"></a>`D3D12_RESOURCE_STATE_PRESENT` 是 CPU、GPU 渲染核心、显示控制器三者之间的一个<strong>契约</strong>。
-
-<a id="u8a7b05c6"></a>它保证了当屏幕读取数据时，数据是<strong>完整的</strong>、<strong>可读的</strong>且<strong>不再被修改的</strong>。如果你不切换到这个状态直接 Present，Debug Layer 会直接报错，而在真机上，你可能会看到花屏、闪烁或者显卡驱动崩溃。
-
-<a id="ue388c86d"></a><strong>深度/模板测试：</strong>
-
-<a id="ua09f79a0"></a>Part1 ：  
-       实现镜面效果------
-
-<a id="u340819cc"></a>一种方法是模板测试，但这种方法仅局限于不产生形变的平面镜。
-
-<a id="u663c6972"></a>首先沿着镜面的对称轴（镜面Local Space的x轴（应该是吧？））再创建一个一样的模型，接着根据对称轴创建镜像矩阵，将光照方向也镜像，这个光照将用于镜像物体的渲染
-
-<a id="ueb4b0b14"></a>之后我们需要在RenderItem结构体中添加layer成员变量，用于控制渲染过程使用的不同的passconstant ： 在BuildRenderItems（）中赋予属性，在Draw（）中进行调用
-
-原文：[DX12](<https://www.yuque.com/u62694975/iaaa/rhd7wb13tid8hgze>)
+之后我们需要在 RenderItem结构体中添加layer成员变量，用于控制渲染过程使用的不同的passconstant ： 在BuildRenderItems（）中赋予属性，在Draw（）中进行调用。

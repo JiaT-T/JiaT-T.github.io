@@ -26,7 +26,7 @@ summary = "回文数的解题思路与 C++ 实现。"
 
 <a id="u74988073"></a><span style="color: inherit">之后就和之前的题目一样，把反转后的数字再与原数字比较就行</span>
 
-<a id="ub8e73afd"></a><span style="color: inherit">（注意：这里使用int会报错--超出了类型范围，所以改用了unsigned int，因为负数在第一关就被筛掉了）</span>
+<a id="ub8e73afd"></a><span style="color: inherit">（注意：这里使用int会报错--超出了类型范围，所以改用了long long）</span>
 
 <a id="kIIqv"></a>
 isPalindrome()
@@ -34,7 +34,7 @@ isPalindrome()
 bool isPalindrome(int x)
     {
         if(x < 0) return false;
-        unsigned int result = 0, x_copy = x;
+        long long result = 0, x_copy = x;
         while(x != 0)
         {
             unsigned int a = x % 10;

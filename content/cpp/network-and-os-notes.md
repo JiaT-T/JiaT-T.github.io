@@ -11,41 +11,38 @@ yuque_slug: "okaniocao1i382fn"
 source: "https://www.yuque.com/u62694975/iaaa/okaniocao1i382fn"
 ---
 
-<a id="u4109a4f0"></a>来源包括：[腾讯客户端岗 IEG 四面面经](<https://www.iamshuaidi.com/3633.html>)、[腾讯 IEG 客户端四面面经](<https://www.nowcoder.com/discuss/353157841278148608>)、[腾讯 IEG C++ 后台面经](<https://blog.nowcoder.net/n/08c25b0ed03347d8b8918f70d0625d24>)、[游戏客户端方向面经总结](<https://zhuanlan.zhihu.com/p/109189205>)、[腾讯 PCG 客户端面经](<https://github.com/0voice/interview_experience/blob/main/%E8%85%BE%E8%AE%AFPCG%20%E5%AE%A2%E6%88%B7%E7%AB%AF%20%E4%B8%80%E4%BA%8C%E4%B8%89%E9%9D%A2%E7%BB%8F/%E8%85%BE%E8%AE%AFPCG%20%E5%AE%A2%E6%88%B7%E7%AB%AF%20%E4%B8%80%E4%BA%8C%E4%B8%89%E9%9D%A2%E7%BB%8F>)。
+<a id="u77333d83"></a>
+## 一、操作系统
 
-<a id="u77333d83"></a><strong>一、操作系统高频</strong>
-
-<a id="u6e37497e"></a><strong>1. 进程和线程的区别？</strong>
+<a id="u6e37497e"></a>
+### 1. 进程和线程的区别？
 
 <a id="u72a01c95"></a>进程是资源分配单位，线程是 CPU 调度单位。一个进程有独立的虚拟地址空间、堆、文件句柄等资源；一个进程可以包含多个线程，线程共享进程资源，但各自有自己的栈、寄存器和程序计数器。
-
-<a id="u59ded1e4"></a>面试重点：
 
 <a id="u4ae21fb3"></a>进程切换开销更大，因为要切换地址空间、页表等资源。线程切换更轻量，因为同一进程内线程共享地址空间。
 
 <a id="uc55cebe0"></a>游戏里主线程负责输入、逻辑、动画、AI 等，如果被网络请求、文件加载、大模型请求阻塞，就会卡帧。
 
-<a id="ucd5ccc6f"></a><strong>2. 线程共享哪些资源，独占哪些资源？</strong>
+<a id="ucd5ccc6f"></a>
+### 2. 线程共享哪些资源，独占哪些资源？
 
 <a id="u2c76e0a9"></a>共享：代码段、堆、全局变量、静态变量、文件句柄、进程地址空间。
 
 <a id="u0de4d4ac"></a>独占：线程栈、寄存器、程序计数器、线程局部存储 TLS。
 
-<a id="u5d1ea84f"></a>注意追问：
-
 <a id="u39ab0ea9"></a>因为堆和全局变量共享，所以多个线程同时读写同一数据时必须同步，否则会有数据竞争。
 
-<a id="u8dafb8ea"></a><strong>3. 单核 CPU 上多线程为什么也能“同时运行”？</strong>
+<a id="u8dafb8ea"></a>
+### 3. 单核 CPU 上多线程为什么也能“同时运行”？
 
 <a id="ufa9a11b0"></a>单核 CPU 上多线程不是物理并行，而是并发。操作系统通过时间片轮转，让不同线程轮流获得 CPU。切换速度很快，所以看起来像同时运行。
 
 <a id="u34e16ddb"></a>多核 CPU 才能真正并行，多个线程可以在不同核心上同时执行。
 
-<a id="ue3330d42"></a>面试官可能想听：
-
 <a id="uf688b19b"></a>并发是逻辑上的同时推进，并行是物理上的同时执行。线程太多不一定更快，因为调度、上下文切换、cache miss 和锁竞争都会增加。
 
-<a id="u07e4a049"></a><strong>4. 上下文切换是什么？为什么有开销？</strong>
+<a id="u07e4a049"></a>
+### 4. 上下文切换是什么？为什么有开销？
 
 <a id="ue13c7d00"></a>上下文切换是 CPU 从一个线程/进程切换到另一个线程/进程时，保存当前执行现场并恢复另一个执行现场的过程。
 
@@ -53,57 +50,59 @@ source: "https://www.yuque.com/u62694975/iaaa/okaniocao1i382fn"
 
 <a id="u9e60e320"></a>游戏开发里，线程不是越多越好。线程过多会让调度和同步成本超过并行收益。
 
-<a id="ua9fd69b7"></a><strong>5. 线程同步方式有哪些？</strong>
+<a id="ua9fd69b7"></a>
+### 5. 线程同步方式有哪些？
 
 <a id="ub6a6d0c6"></a>常见有 mutex、semaphore、condition\_variable、atomic、读写锁、自旋锁。
 
 <a id="ub685aecf"></a>mutex：保护复杂临界区。atomic：适合简单变量的原子读写，比如计数器、状态位。semaphore：控制资源数量，比如对象池有 N 个可用资源。condition\_variable：用于线程等待某个条件成立。
 
-<a id="u495c4b43"></a>面试回答：
-
 <a id="u4de60751"></a>如果只是简单计数，用 atomic；如果保护一段复杂逻辑或容器，用 mutex；如果生产者消费者模型，可以用 mutex + condition\_variable。
 
-<a id="u1c221bf5"></a><strong>6. 什么是死锁？条件是什么？怎么避免？</strong>
+<a id="u1c221bf5"></a>
+### 6. 什么是死锁？条件是什么？怎么避免？
 
 <a id="u79c7d7e4"></a>死锁是多个线程互相等待对方持有的资源，导致所有线程都无法继续执行。
 
 <a id="u0cb4d47c"></a>四个必要条件：
 
-<a id="uf0739d49"></a>互斥占有且等待不可抢占循环等待
+<a id="uf0739d49"></a>互斥、占有且等待、不可抢占、循环等待
 
 <a id="uc6517f1a"></a>避免方法：
 
 <a id="u4faac699"></a>固定加锁顺序，破坏循环等待。一次性申请所需资源，破坏占有且等待。使用超时锁。减少锁粒度，避免嵌套锁。用 RAII 管理锁，避免忘记释放。
 
-<a id="u4837807d"></a><strong>7. 虚拟内存是什么？</strong>
+<a id="u4837807d"></a>
+### 7. 虚拟内存是什么？
 
 <a id="u2af5fa93"></a>虚拟内存是操作系统给每个进程提供的独立地址空间。程序看到的是连续的虚拟地址，不直接访问物理内存。CPU 通过 MMU、TLB、页表把虚拟地址转换成物理地址。
 
 <a id="u1953a371"></a>好处：
 
-<a id="u82b9b275"></a>进程隔离提高安全性按需加载支持换页让每个进程像拥有独立连续内存
-
-<a id="u5d3412a5"></a>一句话：
+<a id="u82b9b275"></a>进程隔离、提高安全性、按需加载、支持换页，让每个进程像拥有独立连续的内存
 
 <a id="u75c71e67"></a>虚拟内存解决的是“程序地址空间”和“真实物理内存”之间的抽象与隔离问题。
 
-<a id="u915a3c1f"></a><strong>8. 虚拟地址到物理地址怎么转换？</strong>
+<a id="u915a3c1f"></a>
+### 8. 虚拟地址到物理地址怎么转换？
 
 <a id="u7466bc5e"></a>CPU 访问虚拟地址时，先查 TLB。TLB 是页表缓存，如果命中，直接得到物理页地址。
 
 <a id="u7877410e"></a>如果 TLB 未命中，就查页表。页表记录虚拟页到物理页的映射。找到物理页后，加上页内偏移得到物理地址。
 
-<a id="u5fd16639"></a>如果页表发现这个页不在内存中，就触发缺页中断，由操作系统把数据从磁盘加载到内存。
+<a id="u5fd16639"></a>如果页表发现这个页不在内存中，就触发缺页中断，由操作系统处理。
 
-<a id="u81772bfe"></a><strong>9. 缺页中断是什么？</strong>
+<a id="u81772bfe"></a>
+### 9. 缺页中断是什么？
 
 <a id="u68fd8a81"></a>当进程访问的虚拟页没有映射到物理内存时，会触发缺页中断。
 
-<a id="ub4e88a43"></a>操作系统会暂停当前进程，找到需要的数据页，把它从磁盘或交换区加载到物理内存，更新页表，然后恢复进程执行。
+<a id="ub4e88a43"></a>比如第一次访问新分配的内存，操作系统可能只需要分配一个清零的物理页。如果数据已被换出，就需要从磁盘或交换区加载到物理内存，更新页表后再继续执行。
 
 <a id="u7a40ecf4"></a>如果访问的是非法地址，就不是正常缺页，而是访问违规或段错误。
 
-<a id="u975165f8"></a><strong>10. 堆和栈的区别？</strong>
+<a id="u975165f8"></a>
+### 10. 堆和栈的区别？
 
 <a id="udd88fb92"></a>栈由系统自动管理，用于函数调用、局部变量、返回地址等。速度快，但空间有限，生命周期随函数返回结束。
 
@@ -111,15 +110,13 @@ source: "https://www.yuque.com/u62694975/iaaa/okaniocao1i382fn"
 
 <a id="ufebf0e25"></a>游戏里不要在栈上放很大的数组，也不要递归过深，否则容易栈溢出。
 
-<a id="u5a25a534"></a><strong>11. malloc 分配的是虚拟内存还是物理内存？</strong>
+<a id="u5a25a534"></a>
+### 11. malloc 分配的是虚拟内存还是物理内存？
 
 <a id="uebe93933"></a>malloc 返回的是虚拟地址。操作系统通常不会在 malloc 时立刻分配全部物理内存，而是按需分配。真正访问这块内存时，可能触发缺页中断，再分配物理页。
 
-<a id="u4663aedf"></a>所以可以说：
-
-<a id="uf1401217"></a>malloc 先在进程虚拟地址空间中分配区域，物理内存可能在实际访问时才分配。
-
-<a id="u124d6d29"></a><strong>12. 怎么定位内存泄漏？</strong>
+<a id="u124d6d29"></a>
+### 12. 怎么定位内存泄漏？
 
 <a id="u4a35dc99"></a>先看现象：进程内存持续增长且不回落。
 
@@ -129,7 +126,8 @@ source: "https://www.yuque.com/u62694975/iaaa/okaniocao1i382fn"
 
 <a id="u0b1febfc"></a>UE 项目里还要注意 UObject 引用链，某个 UPROPERTY 或委托引用可能导致对象一直无法被 GC。
 
-<a id="u45ed29b1"></a><strong>13. 野指针是什么？怎么避免？</strong>
+<a id="u45ed29b1"></a>
+### 13. 野指针是什么？怎么避免？
 
 <a id="ub278cc46"></a>野指针是指向无效内存的指针。比如对象已经 delete，但指针还在被使用；或者返回了局部变量地址。
 
@@ -137,15 +135,17 @@ source: "https://www.yuque.com/u62694975/iaaa/okaniocao1i382fn"
 
 <a id="u173f4b9a"></a>释放后置空。使用智能指针。明确对象所有权。避免返回局部变量地址。多线程场景中确保对象生命周期覆盖访问周期。UE 中 UObject 引用要用 UPROPERTY、TObjectPtr、TWeakObjectPtr 等方式管理。
 
-<a id="u913a4fc6"></a><strong>14. 进程间通信方式有哪些？</strong>
+<a id="u913a4fc6"></a>
+### 14. 进程间通信方式有哪些？
 
 <a id="u3d894468"></a>常见 IPC：
 
-<a id="u5aed9c39"></a>管道命名管道消息队列共享内存信号量Socket文件信号
+<a id="u5aed9c39"></a>管道、命名管道、消息队列、共享内存、信号量、Socket、文件、信号
 
 <a id="u9015410b"></a>共享内存最快，因为多个进程直接映射同一块物理内存，不需要频繁数据拷贝。但它本身不提供同步，必须配合锁、信号量等机制。
 
-<a id="u3b864901"></a><strong>15. 用户态和内核态是什么？为什么要区分？</strong>
+<a id="u3b864901"></a>
+### 15. 用户态和内核态是什么？为什么要区分？
 
 <a id="uf4179838"></a>用户态运行普通应用程序，权限受限，不能直接访问硬件和内核资源。内核态运行操作系统内核代码，权限高，可以管理内存、进程、设备和文件系统。
 
@@ -157,9 +157,11 @@ source: "https://www.yuque.com/u62694975/iaaa/okaniocao1i382fn"
 
 ---
 
-<a id="u657d475f"></a><strong>二、计算机网络高频</strong>
+<a id="u657d475f"></a>
+## 二、计算机网络
 
-<a id="u8854b20e"></a><strong>1. TCP 和 UDP 区别？</strong>
+<a id="u8854b20e"></a>
+### 1. TCP 和 UDP 区别？
 
 <a id="u3c274e39"></a>TCP 是面向连接、可靠、有序、面向字节流的协议。它有三次握手、ACK、重传、流量控制、拥塞控制等机制。
 
@@ -169,7 +171,8 @@ source: "https://www.yuque.com/u62694975/iaaa/okaniocao1i382fn"
 
 <a id="ue204e3f3"></a>登录、支付、下载、聊天适合 TCP/HTTP。实时移动、战斗同步、帧输入更适合 UDP。关键事件可以在 UDP 上自己实现可靠层。
 
-<a id="u4a0f4bc4"></a><strong>2. TCP 三次握手过程？为什么必须三次？</strong>
+<a id="u4a0f4bc4"></a>
+### 2. TCP 三次握手过程？为什么必须三次？
 
 <a id="u86e2ada6"></a>流程：
 
@@ -183,7 +186,8 @@ source: "https://www.yuque.com/u62694975/iaaa/okaniocao1i382fn"
 
 <a id="ue13c73db"></a>如果只有两次，服务端无法确认客户端是否收到了自己的 SYN + ACK，可能建立一个客户端并不知道的连接。三次握手可以避免历史连接请求导致的错误连接。
 
-<a id="uaf11f6be"></a><strong>3. TCP 四次挥手过程？为什么通常四次？</strong>
+<a id="uaf11f6be"></a>
+### 3. TCP 四次挥手过程？为什么通常四次？
 
 <a id="ud0951d8c"></a>流程：
 
@@ -193,17 +197,17 @@ source: "https://www.yuque.com/u62694975/iaaa/okaniocao1i382fn"
 
 <a id="ub14dbfb2"></a>TCP 是全双工协议，两个方向可以独立关闭。一方不发送数据了，不代表另一方也没有数据要发送，所以 FIN 和 ACK 通常分开发。
 
-<a id="u3b895865"></a><strong>4. TCP 如何保证可靠传输？</strong>
+<a id="u3b895865"></a>
+### 4. TCP 如何保证可靠传输？
 
 <a id="u5e835e9d"></a>核心机制：
 
 <a id="u42296015"></a>序号：保证数据可排序、可去重。ACK：确认哪些数据已收到。超时重传：丢包后重新发送。滑动窗口：提高连续发送效率。校验和：检测数据损坏。拥塞控制：防止网络被打爆。流量控制：防止接收方缓冲区被打爆。
 
-<a id="u64198cb2"></a>一句话：
-
 <a id="ubf4d350d"></a>TCP 的可靠性不是单一机制，而是序号、确认、重传、窗口和控制算法共同保证。
 
-<a id="u0af1f846"></a><strong>5. 流量控制和拥塞控制区别？</strong>
+<a id="u0af1f846"></a>
+### 5. 流量控制和拥塞控制区别？
 
 <a id="uaa5bafb8"></a>流量控制是接收方控制发送方，防止发送方发太快，把接收方缓冲区撑爆。主要靠接收窗口 rwnd。
 
@@ -213,17 +217,17 @@ source: "https://www.yuque.com/u62694975/iaaa/okaniocao1i382fn"
 
 <a id="ue18a7db0"></a>流量控制看接收方能力。拥塞控制看网络承载能力。
 
-<a id="ufe62876e"></a><strong>6. TCP 拥塞控制有哪些阶段？</strong>
+<a id="ufe62876e"></a>
+### 6. TCP 拥塞控制有哪些阶段？
 
 <a id="ud988046a"></a>经典阶段：
 
-<a id="u258dcef9"></a>慢启动拥塞避免快重传快恢复
+<a id="u258dcef9"></a>慢启动、拥塞避免、快重传、快恢复
 
 <a id="u112f424e"></a>慢启动：cwnd 从小开始指数增长。拥塞避免：达到阈值后线性增长。快重传：收到多个重复 ACK，认为包丢了，不等超时，直接重传。快恢复：重传后不完全回到慢启动，而是降低窗口继续传输。
 
-<a id="uf6a19fba"></a>面试说清楚即可，不用背每个公式。
-
-<a id="u677ef0ab"></a><strong>7. TIME\_WAIT 是什么？为什么要等 2MSL？</strong>
+<a id="u677ef0ab"></a>
+### 7. TIME\_WAIT 是什么？为什么要等 2MSL？
 
 <a id="u9b56c26e"></a>主动关闭 TCP 的一方会进入 TIME\_WAIT 状态，等待 2MSL。
 
@@ -233,7 +237,8 @@ source: "https://www.yuque.com/u62694975/iaaa/okaniocao1i382fn"
 
 <a id="u14ccd6b2"></a>MSL 是报文最大生存时间，2MSL 覆盖一个来回的最大生命周期。
 
-<a id="u48d6f7f4"></a><strong>8. TCP 粘包是什么？怎么解决？</strong>
+<a id="u48d6f7f4"></a>
+### 8. TCP 粘包是什么？怎么解决？
 
 <a id="u0c3e53e7"></a>TCP 是字节流协议，没有消息边界。发送方多次 send 的数据，接收方可能一次 recv 收到；也可能一次 send 的数据被多次 recv 收到，这就是粘包/拆包问题。
 
@@ -243,17 +248,19 @@ source: "https://www.yuque.com/u62694975/iaaa/okaniocao1i382fn"
 
 <a id="ubbc05b3f"></a>UDP 是面向报文的，一次 sendto 对应一个 datagram，天然有报文边界，但可能丢包。
 
-<a id="u6452e9d5"></a><strong>9. UDP 如何实现可靠传输？</strong>
+<a id="u6452e9d5"></a>
+### 9. UDP 如何实现可靠传输？
 
 <a id="u4dd855a0"></a>应用层自己做可靠层：
 
-<a id="ue3395c91"></a>序号/帧号ACK 或 NACK超时重传去重乱序缓存滑动窗口心跳检测
+<a id="ue3395c91"></a>序号/帧号、ACK 或 NACK、超时重传、去重、乱序缓存、滑动窗口、心跳检测
 
 <a id="u253b22f7"></a>游戏里可以区分消息类型：
 
 <a id="uc75467ff"></a>移动包：高频发送，丢旧用新。关键事件：技能释放、购买、任务提交，必须可靠确认。状态快照：可以定期覆盖旧状态。
 
-<a id="ud0d02a12"></a><strong>10. 游戏为什么常用 UDP？</strong>
+<a id="ud0d02a12"></a>
+### 10. 游戏为什么常用 UDP？
 
 <a id="u3413649e"></a>实时游戏更重视低延迟。位置、朝向、输入等数据过期后价值很低，旧包即使重传回来也没意义。
 
@@ -261,7 +268,8 @@ source: "https://www.yuque.com/u62694975/iaaa/okaniocao1i382fn"
 
 <a id="u249006f2"></a>所以游戏常用 UDP 做实时同步，再对关键消息做应用层可靠机制。
 
-<a id="u69f84c48"></a><strong>11. 状态同步和帧同步区别？</strong>
+<a id="u69f84c48"></a>
+### 11. 状态同步和帧同步区别？
 
 <a id="ue3c26995"></a>状态同步：
 
@@ -271,11 +279,10 @@ source: "https://www.yuque.com/u62694975/iaaa/okaniocao1i382fn"
 
 <a id="u6a653c9a"></a>服务器同步所有玩家输入，每个客户端在同一帧执行相同逻辑。优点是带宽低，适合 RTS、MOBA；缺点是要求强确定性，断线重连和反作弊更复杂。
 
-<a id="u9f11f38a"></a>面试回答：
-
 <a id="u6e1d38dd"></a>动作游戏通常更偏状态同步或混合同步；策略类、MOBA 可以用帧同步。
 
-<a id="uee3cb75e"></a><strong>12. 断线重连怎么设计？</strong>
+<a id="uee3cb75e"></a>
+### 12. 断线重连怎么设计？
 
 <a id="u8b4f6fdb"></a>客户端重连时带账号、房间号、角色 ID、最后确认帧号或状态版本号。
 
@@ -285,15 +292,17 @@ source: "https://www.yuque.com/u62694975/iaaa/okaniocao1i382fn"
 
 <a id="uc3904204"></a>还要处理：
 
-<a id="u34e23104"></a>重复登录重连超时战斗中托管资源重新加载防作弊校验
+<a id="u34e23104"></a>重复登录、重连超时、战斗中托管、资源重新加载、防作弊校验
 
-<a id="u8d46b23f"></a><strong>13. TCP 和 UDP 能不能绑定同一个端口？</strong>
+<a id="u8d46b23f"></a>
+### 13. TCP 和 UDP 能不能绑定同一个端口？
 
 <a id="u335071d5"></a>可以。TCP 和 UDP 是不同协议，端口空间相互独立。系统区分连接时会看协议类型、IP、端口等信息。
 
 <a id="u101031ce"></a>所以 TCP 8080 和 UDP 8080 可以同时存在。
 
-<a id="u15ee993c"></a><strong>14. select、poll、epoll 区别？</strong>
+<a id="u15ee993c"></a>
+### 14. select、poll、epoll 区别？
 
 <a id="u48585cd4"></a>它们都是 IO 多路复用，用一个线程监听多个 socket。
 
@@ -303,7 +312,8 @@ source: "https://www.yuque.com/u62694975/iaaa/okaniocao1i382fn"
 
 <a id="u7b324bfd"></a>select 老、限制多；poll 去掉部分限制但仍线性扫描；epoll 更适合高并发。
 
-<a id="uccf312dc"></a><strong>15. 非阻塞 IO 怎么设计？</strong>
+<a id="uccf312dc"></a>
+### 15. 非阻塞 IO 怎么设计？
 
 <a id="u79e4a9ce"></a>把 socket 设置为非阻塞，读写时不等待数据到达，而是立刻返回。
 
@@ -313,7 +323,8 @@ source: "https://www.yuque.com/u62694975/iaaa/okaniocao1i382fn"
 
 <a id="ue52c4051"></a>游戏客户端里，网络 IO 不应该阻塞主线程，通常放在网络线程或异步任务中。
 
-<a id="uf67609b1"></a><strong>16. 网络字节序是什么？为什么需要？</strong>
+<a id="uf67609b1"></a>
+### 16. 网络字节序是什么？为什么需要？
 
 <a id="ub1afdb3a"></a>网络字节序统一是大端序。不同 CPU 的主机字节序可能不同，比如 x86 常见是小端。
 
@@ -321,20 +332,6 @@ source: "https://www.yuque.com/u62694975/iaaa/okaniocao1i382fn"
 
 <a id="uc0424fe0"></a>所以发送前用 `htonl/htons` 转网络序，接收后用 `ntohl/ntohs` 转回主机序。
 
-<a id="ksmbt"></a>
+## 参考资料
 
----
-
-<a id="u816a0038"></a><strong>你复试前最该背的优先级</strong>
-
-<a id="u5c7da8dc"></a>P0：
-
-<a id="uf70e5ea6"></a>进程 vs 线程线程共享/独占资源虚拟内存和页表堆 vs 栈死锁TCP vs UDP三次握手/四次挥手可靠传输拥塞控制 vs 流量控制UDP 可靠层游戏为什么用 UDP状态同步 vs 帧同步
-
-<a id="uad1ff596"></a>P1：
-
-<a id="u4c59aee8"></a>上下文切换malloc 与虚拟内存内存泄漏/野指针select/poll/epoll粘包拆包TIME\_WAIT断线重连
-
-<a id="u201fd57e"></a>如果面试官问得偏岗位，你要主动把网络题往游戏场景上靠：<strong>低延迟、可靠关键事件、服务器权威、断线恢复、防作弊</strong>。
-
-原文：[计网 / OS](<https://www.yuque.com/u62694975/iaaa/okaniocao1i382fn>)
+<a id="u4109a4f0"></a>来源包括：[腾讯客户端岗 IEG 四面面经](<https://www.iamshuaidi.com/3633.html>)、[腾讯 IEG 客户端四面面经](<https://www.nowcoder.com/discuss/353157841278148608>)、[腾讯 IEG C++ 后台面经](<https://blog.nowcoder.net/n/08c25b0ed03347d8b8918f70d0625d24>)、[游戏客户端方向面经总结](<https://zhuanlan.zhihu.com/p/109189205>)、[腾讯 PCG 客户端面经](<https://github.com/0voice/interview_experience/blob/main/%E8%85%BE%E8%AE%AFPCG%20%E5%AE%A2%E6%88%B7%E7%AB%AF%20%E4%B8%80%E4%BA%8C%E4%B8%89%E9%9D%A2%E7%BB%8F/%E8%85%BE%E8%AE%AFPCG%20%E5%AE%A2%E6%88%B7%E7%AB%AF%20%E4%B8%80%E4%BA%8C%E4%B8%89%E9%9D%A2%E7%BB%8F>)。

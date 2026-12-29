@@ -30,7 +30,9 @@ TreeNode* invertTree(TreeNode* root)
 
     return root;
 }
+```
 
+```cpp
 // 中序
 TreeNode* invertTree(TreeNode* root)
 {
@@ -41,7 +43,9 @@ TreeNode* invertTree(TreeNode* root)
 
     return root;
 }
+```
 
+```cpp
 // 后序
 TreeNode* invertTree(TreeNode* root)
 {

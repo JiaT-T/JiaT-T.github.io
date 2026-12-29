@@ -51,7 +51,9 @@ vector<int> dailyTemperatures(vector<int>& temperatures)
     }
     return res;
 }
+```
 
+```cpp
 //
 // 优化后（28ms）
 //

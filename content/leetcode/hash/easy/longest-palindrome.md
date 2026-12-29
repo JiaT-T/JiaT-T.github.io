@@ -50,5 +50,3 @@ int longestPalindrome(string s)
     return length + (has_odd ? 1 : 0);
 }
 ```
-
-来源：[语雀原笔记](https://www.yuque.com/u62694975/iaaa/iyctdall69ru0wes)

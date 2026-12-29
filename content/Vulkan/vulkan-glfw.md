@@ -43,7 +43,7 @@ source: "https://www.yuque.com/u62694975/iaaa/tu6m6ag7e2eddccz"
 
 <a id="ua74c45bb"></a><span style="color: rgb(31, 31, 31)">如果是在写 OpenGL，GLFW 会顺便创建好 OpenGL 的渲染上下文（Context）。但在 </span><strong><span style="color: rgb(31, 31, 31)">Vulkan</span></strong><span style="color: rgb(31, 31, 31)"> 中，情况发生了一点变化。</span>
 
-<a id="u6fd16859"></a><span style="color: rgb(31, 31, 31)">Vulkan 是一个完全隐式无关的 API，它默认不感知窗口系统。我们在前面聊过，Vulkan 要想把画面扔到屏幕上，必须借助 </span><strong><span style="color: rgb(31, 31, 31)">WSI（窗口系统集成）扩展</span></strong><span style="color: rgb(31, 31, 31)">（比如 </span>`VK_KHR_surface`<span style="color: rgb(31, 31, 31)">）。</span>
+<a id="u6fd16859"></a><span style="color: rgb(31, 31, 31)">Vulkan 默认不感知窗口系统。Vulkan 要想把画面扔到屏幕上，必须借助 </span><strong><span style="color: rgb(31, 31, 31)">WSI（窗口系统集成）扩展</span></strong><span style="color: rgb(31, 31, 31)">（比如 </span>`VK_KHR_surface`<span style="color: rgb(31, 31, 31)">）。</span>
 
 <a id="uba92c123"></a><span style="color: rgb(31, 31, 31)">为了创建这个 </span>`VkSurfaceKHR`<span style="color: rgb(31, 31, 31)">，如果纯手写，需要针对 Windows 调用 </span>`vkCreateWin32SurfaceKHR`<span style="color: rgb(31, 31, 31)">，针对 Linux 调用 </span>`vkCreateXlibSurfaceKHR`<span style="color: rgb(31, 31, 31)">。</span>
 
@@ -52,7 +52,7 @@ source: "https://www.yuque.com/u62694975/iaaa/tu6m6ag7e2eddccz"
 <a id="e448b41f"></a>
 #### <span style="color: rgb(31, 31, 31)">① 剥离 OpenGL 上下文</span>
 
-<a id="udf3991c5"></a><span style="color: rgb(31, 31, 31)">在创建窗口前，通过设置 Hint 告诉 GLFW：“我不需要你帮我初始化 OpenGL，我是给 Vulkan 用的”：</span>
+<a id="udf3991c5"></a><span style="color: rgb(31, 31, 31)">在创建窗口前，通过设置 Hint 告诉 GLFW 不用初始化 OpenGL 上下文：</span>
 
 <a id="L98Av"></a>
 ```plain
@@ -99,5 +99,3 @@ if (glfwCreateWindowSurface(instance, window, nullptr, &surface) != VK_SUCCESS)
 ### <span style="color: rgb(31, 31, 31)">总结</span>
 
 <a id="u873f3430"></a><strong><span style="color: rgb(31, 31, 31)">GLFW</span></strong><span style="color: rgb(31, 31, 31)"> 是现代图形学开发的“标准敲门砖”。它就像一顶安全帽，把各家操作系统底层最恶心、最繁琐的窗口创建和消息循环脏活全部挡在外面，让我们能够把 100% 的精力优雅地集中在 Vulkan 队列族、交换链、着色器和渲染管线的编写上。</span>
-
-原文：[GLFW](<https://www.yuque.com/u62694975/iaaa/tu6m6ag7e2eddccz>)
